@@ -1,0 +1,1958 @@
+ClearAll
+Clear
+Set DefaultBaseFrequency=60
+
+New object=circuit.ieee123
+~ basekv=115 pu=1.0001 phases=3 bus1=SourceBus  
+~ Angle=30                                        
+~ MVAsc3=20000 MVASC1=21000                      
+
+! Substation Transformer
+New Transformer.SubXF Phases=3 Windings=2 XHL=(8 1000 /)
+~ wdg=1 bus=sourcebus   conn=Delta    kv=115   kva=10000   %r=(.5 1000 /) 
+~ wdg=2 bus=149         conn=Wye      kv=4.16  kva=10000   %r=(.5 1000 /) 
+
+! LINE CODES
+New linecode.1 nphases=3 BaseFreq=60 units=kft
+~ rmatrix = [0.288049242 | 0.09844697  0.29032197 | 0.093257576  0.09844697  0.288049242]
+~ xmatrix = [0.142443182 | 0.052556818  0.135643939 | 0.040852273  0.052556818  0.142443182]
+~ cmatrix = [0 | 0  0 | 0  0  0]
+
+New linecode.2 nphases=3 BaseFreq=60 units=kft
+~ rmatrix = [0.288049242 | 0.09844697  0.29032197 | 0.093257576  0.09844697  0.288049242]
+~ xmatrix = [0.142443182 | 0.052556818  0.135643939 | 0.040852273  0.052556818  0.142443182]
+~ cmatrix = [0 | 0  0 | 0  0  0]
+
+New linecode.3 nphases=3 BaseFreq=60 units=kft
+~ rmatrix = [0.288049242 | 0.09844697  0.29032197 | 0.093257576  0.09844697  0.288049242]
+~ xmatrix = [0.142443182 | 0.052556818  0.135643939 | 0.040852273  0.052556818  0.142443182]
+~ cmatrix = [0 | 0  0 | 0  0  0]
+
+New linecode.4 nphases=3 BaseFreq=60 units=kft
+~ rmatrix = [0.288049242 | 0.09844697  0.29032197 | 0.093257576  0.09844697  0.288049242]
+~ xmatrix = [0.142443182 | 0.052556818  0.135643939 | 0.040852273  0.052556818  0.142443182]
+~ cmatrix = [0 | 0  0 | 0  0  0]
+
+New linecode.5 nphases=3 BaseFreq=60 units=kft
+~ rmatrix = [0.288049242 | 0.09844697  0.29032197 | 0.093257576  0.09844697  0.288049242]
+~ xmatrix = [0.142443182 | 0.052556818  0.135643939 | 0.040852273  0.052556818  0.142443182]
+~ cmatrix = [0 | 0  0 | 0  0  0]
+
+New linecode.6 nphases=3 BaseFreq=60 units=kft
+~ rmatrix = [0.288049242 | 0.09844697  0.29032197 | 0.093257576  0.09844697  0.288049242]
+~ xmatrix = [0.142443182 | 0.052556818  0.135643939 | 0.040852273  0.052556818  0.142443182]
+~ cmatrix = [0 | 0  0 | 0  0  0]
+
+New linecode.7 nphases=2 BaseFreq=60 units=kft
+~ rmatrix = [0.086666667 | 0.02907197  0.087405303]
+~ xmatrix = [0.204166667 | 0.072897727  0.201723485]
+~ cmatrix = [0 | 0  0]
+
+New linecode.8 nphases=2 BaseFreq=60 units=kft
+~ rmatrix = [0.086666667 | 0.02907197  0.087405303]
+~ xmatrix = [0.204166667 | 0.072897727  0.201723485]
+~ cmatrix = [0 | 0  0]
+
+New linecode.9 nphases=1 BaseFreq=60 units=kft
+~ rmatrix = [0.251742424]
+~ xmatrix = [0.255208333]
+~ cmatrix = [0]
+
+New linecode.10 nphases=1 BaseFreq=60 units=kft
+~ rmatrix = [0.251742424]
+~ xmatrix = [0.255208333]
+~ cmatrix = [0]
+
+New linecode.11 nphases=1 BaseFreq=60 units=kft
+~ rmatrix = [0.251742424]
+~ xmatrix = [0.255208333]
+~ cmatrix = [0]
+
+New linecode.12 nphases=3 BaseFreq=60 units=kft
+~ rmatrix = [0.288049242 | 0.09844697  0.29032197 | 0.093257576  0.09844697  0.288049242]
+~ xmatrix = [0.142443182 | 0.052556818  0.135643939 | 0.040852273  0.052556818  0.142443182]
+~ cmatrix = [0 | 0  0 | 0  0  0]
+
+
+
+
+! Lines
+New Line.L115   Phases=3   Bus1=149.1.2.3   Bus2=1.1.2.3    LineCode=1    Length=0.4    units=kft
+
+New Line.L1     Phases=1 Bus1=1.2        Bus2=2.2        LineCode=10   Length=0.175  units=kft
+New Line.L2     Phases=1 Bus1=1.3        Bus2=3.3        LineCode=11   Length=0.25   units=kft
+New Line.L3     Phases=3 Bus1=1.1.2.3    Bus2=7.1.2.3    LineCode=1    Length=0.3    units=kft
+New Line.L4     Phases=1 Bus1=3.3        Bus2=4.3        LineCode=11   Length=0.2    units=kft
+New Line.L5     Phases=1 Bus1=3.3        Bus2=5.3        LineCode=11   Length=0.325  units=kft
+New Line.L6     Phases=1 Bus1=5.3        Bus2=6.3        LineCode=11   Length=0.25   units=kft
+New Line.L7     Phases=3 Bus1=7.1.2.3    Bus2=8.1.2.3    LineCode=1    Length=0.2    units=kft
+New Line.L8     Phases=1 Bus1=8.2        Bus2=12.2       LineCode=10   Length=0.225  units=kft
+New Line.L9     Phases=1 Bus1=8.1        Bus2=9.1        LineCode=9    Length=0.225  units=kft
+New Line.L10    Phases=3 Bus1=8.1.2.3    Bus2=13.1.2.3   LineCode=1    Length=0.3    units=kft
+New Line.L11    Phases=1 Bus1=9.1        Bus2=14.1       LineCode=9    Length=0.425  units=kft
+New Line.L12    Phases=1 Bus1=13.3       Bus2=34.3       LineCode=11   Length=0.15   units=kft
+
+
+!!!!!!!!!!boundary
+New Line.L13    Phases=3 Bus1=13.1.2.3   Bus2=18.1.2.3   LineCode=2    Length=0.825  units=kft
+
+
+!!!!!!!!!!boundary
+New Line.L13_1  Phases=3   Bus1=13.1.2.3    Bus2=152.1.2.3  LineCode=1    Length=0.1    units=kft
+
+
+New Line.L14    Phases=1 Bus1=14.1       Bus2=11.1       LineCode=9    Length=0.25   units=kft
+New Line.L15    Phases=1 Bus1=14.1       Bus2=10.1       LineCode=9    Length=0.25   units=kft
+New Line.L16    Phases=1 Bus1=15.3       Bus2=16.3       LineCode=11   Length=0.375  units=kft
+New Line.L17    Phases=1 Bus1=15.3       Bus2=17.3       LineCode=11   Length=0.35   units=kft
+
+
+New Line.L18    Phases=1 Bus1=18.1       Bus2=19.1       LineCode=9    Length=0.25   units=kft
+New Line.L19    Phases=3 Bus1=18.1.2.3   Bus2=21.1.2.3   LineCode=2    Length=0.3    units=kft
+
+!!!!!!!!!!boundary
+New Line.L19_1  Phases=3   Bus1=18.1.2.3    Bus2=135.1.2.3  LineCode=1    Length=0.1    units=kft
+
+ 
+New Line.L20    Phases=1 Bus1=19.1       Bus2=20.1       LineCode=9    Length=0.325  units=kft
+New Line.L21    Phases=1 Bus1=21.2       Bus2=22.2       LineCode=10   Length=0.525  units=kft
+New Line.L22    Phases=3 Bus1=21.1.2.3   Bus2=23.1.2.3   LineCode=2    Length=0.25   units=kft
+New Line.L23    Phases=1 Bus1=23.3       Bus2=24.3       LineCode=11   Length=0.55   units=kft
+New Line.L24    Phases=3 Bus1=23.1.2.3   Bus2=25.1.2.3   LineCode=2    Length=0.275  units=kft
+New Line.L25    Phases=2 Bus1=25.1.3     Bus2=26.1.3     LineCode=7    Length=0.35   units=kft
+New Line.L26    Phases=3 Bus1=25.1.2.3   Bus2=28.1.2.3   LineCode=2    Length=0.2    units=kft
+New Line.L27    Phases=2 Bus1=26.1.3     Bus2=27.1.3     LineCode=7    Length=0.275  units=kft
+New Line.L28    Phases=1 Bus1=26.3       Bus2=31.3       LineCode=11   Length=0.225  units=kft
+New Line.L29    Phases=1 Bus1=27.1       Bus2=33.1       LineCode=9    Length=0.5    units=kft
+New Line.L30    Phases=3 Bus1=28.1.2.3   Bus2=29.1.2.3   LineCode=2    Length=0.3    units=kft
+New Line.L31    Phases=3 Bus1=29.1.2.3   Bus2=30.1.2.3   LineCode=2    Length=0.35   units=kft
+New Line.L32    Phases=3 Bus1=30.1.2.3   Bus2=250.1.2.3  LineCode=2    Length=0.2    units=kft
+New Line.L33    Phases=1 Bus1=31.3       Bus2=32.3       LineCode=11   Length=0.3    units=kft
+
+
+!!!!!!!!!!!scattered 
+New Line.L34    Phases=1 Bus1=34.3       Bus2=15.3       LineCode=11   Length=0.1    units=kft
+
+
+New Line.L35    Phases=2 Bus1=35.1.2     Bus2=36.1.2     LineCode=8    Length=0.65   units=kft
+New Line.L36    Phases=3 Bus1=35.1.2.3   Bus2=40.1.2.3   LineCode=1    Length=0.25   units=kft
+New Line.L37    Phases=1 Bus1=36.1       Bus2=37.1       LineCode=9    Length=0.3    units=kft
+New Line.L38    Phases=1 Bus1=36.2       Bus2=38.2       LineCode=10   Length=0.25   units=kft
+New Line.L39    Phases=1 Bus1=38.2       Bus2=39.2       LineCode=10   Length=0.325  units=kft
+New Line.L40    Phases=1 Bus1=40.3       Bus2=41.3       LineCode=11   Length=0.325  units=kft
+New Line.L41    Phases=3 Bus1=40.1.2.3   Bus2=42.1.2.3   LineCode=1    Length=0.25   units=kft
+New Line.L42    Phases=1 Bus1=42.2       Bus2=43.2       LineCode=10   Length=0.5    units=kft
+New Line.L43    Phases=3 Bus1=42.1.2.3   Bus2=44.1.2.3   LineCode=1    Length=0.2    units=kft
+New Line.L44    Phases=1 Bus1=44.1       Bus2=45.1       LineCode=9    Length=0.2    units=kft
+New Line.L45    Phases=3 Bus1=44.1.2.3   Bus2=47.1.2.3   LineCode=1    Length=0.25   units=kft
+New Line.L46    Phases=1 Bus1=45.1       Bus2=46.1       LineCode=9    Length=0.3    units=kft
+New Line.L47    Phases=3 Bus1=47.1.2.3   Bus2=48.1.2.3   LineCode=4    Length=0.15   units=kft
+New Line.L48    Phases=3 Bus1=47.1.2.3   Bus2=49.1.2.3   LineCode=4    Length=0.25   units=kft
+New Line.L49    Phases=3 Bus1=49.1.2.3   Bus2=50.1.2.3   LineCode=4    Length=0.25   units=kft
+New Line.L50    Phases=3 Bus1=50.1.2.3   Bus2=51.1.2.3   LineCode=4    Length=0.25   units=kft
+New Line.L51    Phases=3 Bus1=51.1.2.3   Bus2=151.1.2.3  LineCode=4    Length=0.5    units=kft
+
+
+
+New Line.L52    Phases=3 Bus1=52.1.2.3   Bus2=53.1.2.3   LineCode=1    Length=0.2    units=kft
+New Line.L53    Phases=3 Bus1=53.1.2.3   Bus2=54.1.2.3   LineCode=1    Length=0.125  units=kft
+New Line.L54    Phases=3 Bus1=54.1.2.3   Bus2=55.1.2.3   LineCode=1    Length=0.275  units=kft
+New Line.L55    Phases=3 Bus1=54.1.2.3   Bus2=57.1.2.3   LineCode=3    Length=0.35   units=kft
+New Line.L56    Phases=3 Bus1=55.1.2.3   Bus2=56.1.2.3   LineCode=1    Length=0.275  units=kft
+New Line.L57    Phases=1 Bus1=57.2       Bus2=58.2       LineCode=10   Length=0.25   units=kft
+New Line.L58    Phases=3 Bus1=57.1.2.3   Bus2=60.1.2.3   LineCode=3    Length=0.75   units=kft
+New Line.L59    Phases=1 Bus1=58.2       Bus2=59.2       LineCode=10   Length=0.25   units=kft
+New Line.L60    Phases=3 Bus1=60.1.2.3   Bus2=61.1.2.3   LineCode=5    Length=0.55   units=kft
+New Line.L61    Phases=3 Bus1=60.1.2.3   Bus2=62.1.2.3   LineCode=12   Length=0.25   units=kft
+
+
+New Line.L61_1    Phases=3   Bus1=60.1.2.3    Bus2=160.1.2.3   LineCode=1    Length=0.1  units=kft
+
+
+New Line.L62    Phases=3 Bus1=62.1.2.3   Bus2=63.1.2.3   LineCode=12   Length=0.175  units=kft
+New Line.L63    Phases=3 Bus1=63.1.2.3   Bus2=64.1.2.3   LineCode=12   Length=0.35   units=kft
+New Line.L64    Phases=3 Bus1=64.1.2.3   Bus2=65.1.2.3   LineCode=12   Length=0.425  units=kft
+New Line.L65    Phases=3 Bus1=65.1.2.3   Bus2=66.1.2.3   LineCode=12   Length=0.325  units=kft
+
+
+
+New Line.L66    Phases=1 Bus1=67.1       Bus2=68.1       LineCode=9    Length=0.2    units=kft
+New Line.L67    Phases=3 Bus1=67.1.2.3   Bus2=72.1.2.3   LineCode=3    Length=0.275  units=kft
+New Line.L68    Phases=3 Bus1=67.1.2.3   Bus2=97.1.2.3   LineCode=3    Length=0.25   units=kft
+New Line.L69    Phases=1 Bus1=68.1       Bus2=69.1       LineCode=9    Length=0.275  units=kft
+New Line.L70    Phases=1 Bus1=69.1       Bus2=70.1       LineCode=9    Length=0.325  units=kft
+New Line.L71    Phases=1 Bus1=70.1       Bus2=71.1       LineCode=9    Length=0.275  units=kft
+New Line.L72    Phases=1 Bus1=72.3       Bus2=73.3       LineCode=11   Length=0.275  units=kft
+New Line.L73    Phases=3 Bus1=72.1.2.3   Bus2=76.1.2.3   LineCode=3    Length=0.2    units=kft
+
+
+
+New Line.L74    Phases=1 Bus1=73.3       Bus2=74.3       LineCode=11   Length=0.35   units=kft
+New Line.L75    Phases=1 Bus1=74.3       Bus2=75.3       LineCode=11   Length=0.4    units=kft
+New Line.L76    Phases=3 Bus1=76.1.2.3   Bus2=77.1.2.3   LineCode=6    Length=0.4    units=kft
+New Line.L77    Phases=3 Bus1=76.1.2.3   Bus2=86.1.2.3   LineCode=3    Length=0.7    units=kft
+New Line.L78    Phases=3 Bus1=77.1.2.3   Bus2=78.1.2.3   LineCode=6    Length=0.1    units=kft
+New Line.L79    Phases=3 Bus1=78.1.2.3   Bus2=79.1.2.3   LineCode=6    Length=0.225  units=kft
+New Line.L80    Phases=3 Bus1=78.1.2.3   Bus2=80.1.2.3   LineCode=6    Length=0.475  units=kft
+New Line.L81    Phases=3 Bus1=80.1.2.3   Bus2=81.1.2.3   LineCode=6    Length=0.175  units=kft
+New Line.L82    Phases=3 Bus1=81.1.2.3   Bus2=82.1.2.3   LineCode=6    Length=0.25   units=kft
+New Line.L83    Phases=1 Bus1=81.3       Bus2=84.3       LineCode=11   Length=0.675  units=kft
+New Line.L84    Phases=3 Bus1=82.1.2.3   Bus2=83.1.2.3   LineCode=6    Length=0.25   units=kft
+New Line.L85    Phases=1 Bus1=84.3       Bus2=85.3       LineCode=11   Length=0.475  units=kft
+
+
+
+New Line.L86    Phases=3 Bus1=86.1.2.3   Bus2=87.1.2.3   LineCode=6    Length=0.45   units=kft
+New Line.L87    Phases=1 Bus1=87.1       Bus2=88.1       LineCode=9    Length=0.175  units=kft
+New Line.L88    Phases=3 Bus1=87.1.2.3   Bus2=89.1.2.3   LineCode=6    Length=0.275  units=kft
+New Line.L89    Phases=1 Bus1=89.2       Bus2=90.2       LineCode=10   Length=0.25   units=kft
+New Line.L90    Phases=3 Bus1=89.1.2.3   Bus2=91.1.2.3   LineCode=6    Length=0.225  units=kft
+New Line.L91    Phases=1 Bus1=91.3       Bus2=92.3       LineCode=11   Length=0.3    units=kft
+New Line.L92    Phases=3 Bus1=91.1.2.3   Bus2=93.1.2.3   LineCode=6    Length=0.225  units=kft
+New Line.L93    Phases=1 Bus1=93.1       Bus2=94.1       LineCode=9    Length=0.275  units=kft
+New Line.L94    Phases=3 Bus1=93.1.2.3   Bus2=95.1.2.3   LineCode=6    Length=0.3    units=kft
+New Line.L95    Phases=1 Bus1=95.2       Bus2=96.2       LineCode=10   Length=0.2    units=kft
+
+
+
+New Line.L96    Phases=3 Bus1=97.1.2.3   Bus2=98.1.2.3   LineCode=3    Length=0.275  units=kft
+
+
+New Line.L96_1    Phases=3   Bus1=97.1.2.3    Bus2=197.1.2.3   LineCode=1    Length=0.1  units=kft
+
+
+
+New Line.L97    Phases=3 Bus1=98.1.2.3   Bus2=99.1.2.3   LineCode=3    Length=0.55   units=kft
+New Line.L98    Phases=3 Bus1=99.1.2.3   Bus2=100.1.2.3  LineCode=3    Length=0.3    units=kft
+New Line.L99    Phases=3 Bus1=100.1.2.3  Bus2=450.1.2.3  LineCode=3    Length=0.8    units=kft
+New Line.L118   Phases=3 Bus1=197.1.2.3  Bus2=101.1.2.3  LineCode=3    Length=0.25   units=kft
+New Line.L100   Phases=1 Bus1=101.3      Bus2=102.3      LineCode=11   Length=0.225  units=kft
+New Line.L101   Phases=3 Bus1=101.1.2.3  Bus2=105.1.2.3  LineCode=3    Length=0.275  units=kft
+New Line.L102   Phases=1 Bus1=102.3      Bus2=103.3      LineCode=11   Length=0.325  units=kft
+New Line.L103   Phases=1 Bus1=103.3      Bus2=104.3      LineCode=11   Length=0.7    units=kft
+New Line.L104   Phases=1 Bus1=105.2      Bus2=106.2      LineCode=10   Length=0.225  units=kft
+New Line.L105   Phases=3 Bus1=105.1.2.3  Bus2=108.1.2.3  LineCode=3    Length=0.325  units=kft
+New Line.L106   Phases=1 Bus1=106.2      Bus2=107.2      LineCode=10   Length=0.575  units=kft
+New Line.L107   Phases=1 Bus1=108.1      Bus2=109.1      LineCode=9    Length=0.45   units=kft
+New Line.L108   Phases=3 Bus1=108.1.2.3  Bus2=300.1.2.3  LineCode=3    Length=1      units=kft
+New Line.L109   Phases=1 Bus1=109.1      Bus2=110.1      LineCode=9    Length=0.3    units=kft
+New Line.L110   Phases=1 Bus1=110.1      Bus2=111.1      LineCode=9    Length=0.575  units=kft
+New Line.L111   Phases=1 Bus1=110.1      Bus2=112.1      LineCode=9    Length=0.125  units=kft
+New Line.L112   Phases=1 Bus1=112.1      Bus2=113.1      LineCode=9    Length=0.525  units=kft
+New Line.L113   Phases=1 Bus1=113.1      Bus2=114.1      LineCode=9    Length=0.325  units=kft
+
+  
+
+New Line.L114   Phases=3 Bus1=135.1.2.3  Bus2=35.1.2.3   LineCode=4    Length=0.375  units=kft
+
+
+New Line.L116   Phases=3 Bus1=152.1.2.3  Bus2=52.1.2.3   LineCode=1    Length=0.4    units=kft
+
+!!!!!!!!!!boundary
+New Line.L117   Phases=3 Bus1=160.1.2.3  Bus2=67.1.2.3   LineCode=6    Length=0.35   units=kft
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// P-T curve is per unit of rated Pmpp vs temperature
+// This one is for a Pmpp stated at 25 deg
+New XYCurve.MyPvsT npts=4  xarray=[0  25  75  100]  yarray=[1.2 1.0 0.8  0.6] 
+// efficiency curve is per unit eff vs per unit power
+New XYCurve.MyEff npts=4  xarray=[0  .2  .4  1.0]  yarray=[1.0  1.0  1.0  1.0]  
+// per unit irradiance curve (per unit if "irradiance" property)
+
+New Loadshape.MyIrrad1 npts=10080  minterval=1.0 mult=(File=PVShape_1.csv)   
+New Loadshape.MyIrrad2 npts=10080  minterval=1.0 mult=(File=PVShape_2.csv)  
+New Loadshape.MyIrrad3 npts=10080  minterval=1.0 mult=(File=PVShape_3.csv) 
+New Loadshape.MyIrrad4 npts=10080  minterval=1.0 mult=(File=PVShape_4.csv) 
+New Loadshape.MyIrrad5 npts=10080  minterval=1.0 mult=(File=PVShape_5.csv) 
+New Loadshape.MyIrrad6 npts=10080  minterval=1.0 mult=(File=PVShape_6.csv) 
+
+// 24-hr temp shape curve
+New Tshape.MyTemp npts=24 interval=1 temp=[25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25]
+
+
+////////////////////////////////////////////// PQ
+
+New PVSystem.PV1 phases=3 bus1=1 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad1  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV2 phases=1 bus1=2.2 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad1  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV4 phases=1 bus1=4.3 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad1  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV5 phases=1 bus1=5.3 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad1  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV6 phases=1 bus1=6.3 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad1  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV7 phases=3 bus1=7 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad1  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV8 phases=3 bus1=8 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad1  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV9 phases=1 bus1=9.1 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad1  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV11 phases=1 bus1=11.1 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad1  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV13 phases=3 bus1=13 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad1  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV15 phases=1 bus1=15.3 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad1  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV17 phases=1 bus1=17.3 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad1  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+////////////////////////////////////////////// PQ
+
+New PVSystem.PV109 phases=1 bus1=109.1 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad4  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV110 phases=1 bus1=110.1 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad4  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV111 phases=1 bus1=111.1 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad4  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV112 phases=1 bus1=112.1 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad4  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV113 phases=1 bus1=113.1 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad4  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV114 phases=1 bus1=114.1 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad4  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+
+////////////////////////////////////////////// PF
+
+New PVSystem.PV43 phases=1 bus1=43.2 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad3  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV45 phases=1 bus1=45.1 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad3  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV152 phases=3 bus1=152 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad5  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV53 phases=3 bus1=53 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad5  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV54 phases=3 bus1=54 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad5  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV56 phases=3 bus1=56 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad5  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV57 phases=3 bus1=57 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad5  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV59 phases=1 bus1=59.2 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad5  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV60 phases=3 bus1=60 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad5  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV61 phases=3 bus1=61 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad5  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV63 phases=3 bus1=63 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad5  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV65 phases=3 bus1=65 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad5  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV160 phases=3 bus1=160 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad5  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+////////////////////////////////////////////// RP
+
+New PVSystem.PV41 phases=1 bus1=41.3 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 kVar=-30 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad3  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV44 phases=3 bus1=44 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 kVar=-30 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad3  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV46 phases=1 bus1=46.1 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 kVar=-30 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad3  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV47 phases=3 bus1=47 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 kVar=-30 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad3  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV48 phases=3 bus1=48 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 kVar=-30 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad3  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV50 phases=3 bus1=50 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 kVar=-30 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad3  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV51 phases=3 bus1=51 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 kVar=-30 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad3  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV106 phases=1 bus1=106.2 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 kVar=-30 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad4  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV107 phases=1 bus1=107.2 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 kVar=-30 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad4  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+
+////////////////////////////////////////////// Volt-Var
+
+New PVSystem.PV18 phases=3 bus1=18 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad2  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV20 phases=1 bus1=20.1 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad2  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV21 phases=3 bus1=21 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad2  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV22 phases=1 bus1=22.2 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad2  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV23 phases=3 bus1=23 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad2  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV26 phases=1 bus1=26.3 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad2  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV27 phases=1 bus1=27.1 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad2  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV28 phases=3 bus1=28 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad2  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV29 phases=3 bus1=29 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad2  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV32 phases=1 bus1=32.3 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad2  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV250 phases=3 bus1=250 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad2  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV135 phases=3 bus1=135 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad2  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV39 phases=1 bus1=39.2 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad2  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+
+
+////////////////////////////////////////////// Volt-Var
+
+New PVSystem.PV67 phases=3 bus1=67 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad6  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV69 phases=1 bus1=69.1 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad6  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV71 phases=1 bus1=71.1 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad6  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV73 phases=1 bus1=73.3 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad6  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV74 phases=1 bus1=74.3 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad6  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV75 phases=1 bus1=75.3 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad6  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV76 phases=3 bus1=76 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad6  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV77 phases=3 bus1=77 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad6  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV79 phases=3 bus1=79 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad6  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV80 phases=3 bus1=80 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad6  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV82 phases=3 bus1=82 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad6  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV83 phases=3 bus1=83 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad6  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV85 phases=1 bus1=85.3 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad6  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV87 phases=3 bus1=87 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad6  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV89 phases=3 bus1=89 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad6  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV90 phases=1 bus1=90.2 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad6  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV92 phases=1 bus1=92.3 kV=2.4  kVA=115  Pmpp=100  irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad6  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV93 phases=3 bus1=93 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad6  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV95 phases=3 bus1=95 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad6  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV96 phases=1 bus1=96.2 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad6  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV97 phases=3 bus1=97 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad6  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV98 phases=3 bus1=98 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad6  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV450 phases=3 bus1=450 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad6  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV197 phases=3 bus1=197 kV=4.16  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad6  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+////////////////////////////////////////////// Volt-Var
+
+New PVSystem.PV102 phases=1 bus1=102.3 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad4  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV103 phases=1 bus1=103.3 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad4  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+New PVSystem.PV104 phases=1 bus1=104.3 kV=2.4  kVA=115  Pmpp=100 irrad=1  %PminNoVars=0  %PminkvarMax=0
+~ temperature=25 PF=-0.95 %cutin=0 %cutout=0  effcurve=Myeff  P-TCurve=MyPvsT   VarFollowInverter=False   WattPriority=False
+~ Daily=MyIrrad4  TDaily=MyTemp vminpu=0.60 vmaxpu=1.40
+
+
+
+
+////////////////////////////////////////////// InvControl
+
+////////////////////////////////////////////// VV Curve
+New XYCurve.VoltVarCurve1 npts=4 Xarray=(0.5,0.92,1.08,1.5) Yarray=(.44,.44,-.44,-.44)
+New XYCurve.VoltVarCurve2 npts=6 Xarray=(0.5,0.92,0.98,1.02,1.08, 1.5) Yarray=(.44,.44,0, 0, -.44,-.44)
+ 
+
+////////////////////////////////////////////// PQ-Curve
+New XYCurve.PQCurve1 npts=3 Xarray=(0 0.5 1.0) Yarray=(0 0 -0.44) 
+New XYCurve.PQCurve2 npts=3 Xarray=(0 0.4 1.0) Yarray=(0 0 -0.44) 
+
+
+New InvControl.InvPVCtr1 DERlist=[PVSystem.PV1  PVSystem.PV7  PVSystem.PV8  PVSystem.PV13]  
+~  mode=WATTVAR  wattvar_curve=PQcurve1  RefReactivePower=VARMAX
+
+New InvControl.InvPVCtr1_1 DERlist=[PVSystem.PV15  PVSystem.PV17]  
+~  mode=WATTVAR  wattvar_curve=PQcurve1  RefReactivePower=VARMAX
+
+New InvControl.InvPVCtr2 DERlist=[PVSystem.PV2  PVSystem.PV4  PVSystem.PV5  PVSystem.PV6  PVSystem.PV9  PVSystem.PV11]  
+~  mode=WATTVAR  wattvar_curve=PQcurve2  RefReactivePower=VARMAX
+
+New InvControl.InvPVCtr3 DERlist=[PVSystem.PV109  PVSystem.PV114]  
+~  mode=WATTVAR  wattvar_curve=PQcurve1  RefReactivePower=VARMAX
+
+New InvControl.InvPVCtr4 DERlist=[PVSystem.PV110  PVSystem.PV111  PVSystem.PV112  PVSystem.PV113]  
+~  mode=WATTVAR  wattvar_curve=PQcurve2  RefReactivePower=VARMAX
+
+
+New InvControl.InvPVCtr5 DERlist=[PVSystem.PV18  PVSystem.PV21  PVSystem.PV23  PVSystem.PV135]
+~   mode=VOLTVAR voltage_curvex_ref=rated vvc_curve=VoltVarCurve1  RefReactivePower=VARMAX
+~ VarChangeTolerance=0.000001 VoltageChangeTolerance=0.000001
+
+New InvControl.InvPVCtr5_1 DERlist=[PVSystem.PV20  PVSystem.PV22  PVSystem.PV39]
+~   mode=VOLTVAR voltage_curvex_ref=rated vvc_curve=VoltVarCurve1  RefReactivePower=VARMAX
+~ VarChangeTolerance=0.000001 VoltageChangeTolerance=0.000001
+
+New InvControl.InvPVCtr6 DERlist=[PVSystem.PV26  PVSystem.PV27  PVSystem.PV32]
+~   mode=VOLTVAR voltage_curvex_ref=rated vvc_curve=VoltVarCurve2  RefReactivePower=VARMAX
+~ VarChangeTolerance=0.000001 VoltageChangeTolerance=0.000001
+
+New InvControl.InvPVCtr6_1 DERlist=[PVSystem.PV28  PVSystem.PV29  PVSystem.PV250]
+~   mode=VOLTVAR voltage_curvex_ref=rated vvc_curve=VoltVarCurve1  RefReactivePower=VARMAX
+~ VarChangeTolerance=0.000001 VoltageChangeTolerance=0.000001
+
+New InvControl.InvPVCtr7 DERlist=[PVSystem.PV102  PVSystem.PV103  PVSystem.PV104]
+~   mode=VOLTVAR voltage_curvex_ref=rated vvc_curve=VoltVarCurve2  RefReactivePower=VARMAX
+~ VarChangeTolerance=0.000001 VoltageChangeTolerance=0.000001
+
+New InvControl.InvPVCtr8 DERlist=[PVSystem.PV97  PVSystem.PV98  PVSystem.PV450  PVSystem.PV197]
+~   mode=VOLTVAR voltage_curvex_ref=rated vvc_curve=VoltVarCurve1  RefReactivePower=VARMAX
+~ VarChangeTolerance=0.000001 VoltageChangeTolerance=0.000001
+
+New InvControl.InvPVCtr9 DERlist=[PVSystem.PV67]
+~   mode=VOLTVAR voltage_curvex_ref=rated vvc_curve=VoltVarCurve2  RefReactivePower=VARMAX
+~ VarChangeTolerance=0.000001 VoltageChangeTolerance=0.000001
+
+New InvControl.InvPVCtr10 DERlist=[PVSystem.PV69  PVSystem.PV71   PVSystem.PV73  PVSystem.PV74  PVSystem.PV75  PVSystem.PV90  PVSystem.PV92  PVSystem.PV96]
+~   mode=VOLTVAR voltage_curvex_ref=rated vvc_curve=VoltVarCurve2  RefReactivePower=VARMAX
+~ VarChangeTolerance=0.000001 VoltageChangeTolerance=0.000001
+
+New InvControl.InvPVCtr10_1 DERlist=[PVSystem.PV76  PVSystem.PV87  PVSystem.PV89   PVSystem.PV93  PVSystem.PV95]
+~   mode=VOLTVAR voltage_curvex_ref=rated vvc_curve=VoltVarCurve1  RefReactivePower=VARMAX
+~ VarChangeTolerance=0.000001 VoltageChangeTolerance=0.000001
+
+
+New InvControl.InvPVCtr11 DERlist=[PVSystem.PV77  PVSystem.PV79   PVSystem.PV80  PVSystem.PV82  PVSystem.PV83]
+~   mode=VOLTVAR voltage_curvex_ref=rated vvc_curve=VoltVarCurve1  RefReactivePower=VARMAX
+~ VarChangeTolerance=0.000001 VoltageChangeTolerance=0.000001
+
+New InvControl.InvPVCtr11_1 DERlist=[PVSystem.PV85]
+~   mode=VOLTVAR voltage_curvex_ref=rated vvc_curve=VoltVarCurve1  RefReactivePower=VARMAX
+~ VarChangeTolerance=0.000001 VoltageChangeTolerance=0.000001
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+! load-loadshapes
+
+New LoadShape.LoadShape1 npts=10080   minterval=1   mult=(File=LoadShape_1.csv)     action=normalize
+New LoadShape.LoadShape2 npts=10080   minterval=1   mult=(File=LoadShape_2.csv)     action=normalize
+New LoadShape.LoadShape3 npts=10080   minterval=1   mult=(File=LoadShape_3.csv)     action=normalize
+New LoadShape.LoadShape4 npts=10080   minterval=1   mult=(File=LoadShape_4.csv)     action=normalize
+New LoadShape.LoadShape5 npts=10080   minterval=1   mult=(File=LoadShape_5.csv)     action=normalize
+New LoadShape.LoadShape6 npts=10080   minterval=1   mult=(File=LoadShape_6.csv)     action=normalize
+New LoadShape.LoadShape7 npts=10080   minterval=1   mult=(File=LoadShape_7.csv)     action=normalize
+New LoadShape.LoadShape8 npts=10080   minterval=1   mult=(File=LoadShape_8.csv)     action=normalize
+New LoadShape.LoadShape9 npts=10080   minterval=1   mult=(File=LoadShape_9.csv)     action=normalize
+New LoadShape.LoadShape10 npts=10080   minterval=1   mult=(File=LoadShape_10.csv)     action=normalize
+New LoadShape.LoadShape11 npts=10080   minterval=1   mult=(File=LoadShape_11.csv)     action=normalize
+New LoadShape.LoadShape12 npts=10080   minterval=1   mult=(File=LoadShape_12.csv)     action=normalize
+New LoadShape.LoadShape13 npts=10080   minterval=1   mult=(File=LoadShape_13.csv)     action=normalize
+New LoadShape.LoadShape14 npts=10080   minterval=1   mult=(File=LoadShape_14.csv)     action=normalize
+New LoadShape.LoadShape15 npts=10080   minterval=1   mult=(File=LoadShape_15.csv)     action=normalize
+New LoadShape.LoadShape16 npts=10080   minterval=1   mult=(File=LoadShape_16.csv)     action=normalize
+New LoadShape.LoadShape17 npts=10080   minterval=1   mult=(File=LoadShape_17.csv)     action=normalize
+New LoadShape.LoadShape18 npts=10080   minterval=1   mult=(File=LoadShape_18.csv)     action=normalize
+New LoadShape.LoadShape19 npts=10080   minterval=1   mult=(File=LoadShape_19.csv)     action=normalize
+New LoadShape.LoadShape20 npts=10080   minterval=1   mult=(File=LoadShape_20.csv)     action=normalize
+New LoadShape.LoadShape21 npts=10080   minterval=1   mult=(File=LoadShape_21.csv)     action=normalize
+New LoadShape.LoadShape22 npts=10080   minterval=1   mult=(File=LoadShape_22.csv)     action=normalize
+New LoadShape.LoadShape23 npts=10080   minterval=1   mult=(File=LoadShape_23.csv)     action=normalize
+New LoadShape.LoadShape24 npts=10080   minterval=1   mult=(File=LoadShape_24.csv)     action=normalize
+New LoadShape.LoadShape25 npts=10080   minterval=1   mult=(File=LoadShape_25.csv)     action=normalize
+New LoadShape.LoadShape26 npts=10080   minterval=1   mult=(File=LoadShape_26.csv)     action=normalize
+New LoadShape.LoadShape27 npts=10080   minterval=1   mult=(File=LoadShape_27.csv)     action=normalize
+New LoadShape.LoadShape28 npts=10080   minterval=1   mult=(File=LoadShape_28.csv)     action=normalize
+New LoadShape.LoadShape29 npts=10080   minterval=1   mult=(File=LoadShape_29.csv)     action=normalize
+New LoadShape.LoadShape30 npts=10080   minterval=1   mult=(File=LoadShape_30.csv)     action=normalize
+New LoadShape.LoadShape31 npts=10080   minterval=1   mult=(File=LoadShape_31.csv)     action=normalize
+New LoadShape.LoadShape32 npts=10080   minterval=1   mult=(File=LoadShape_32.csv)     action=normalize
+New LoadShape.LoadShape33 npts=10080   minterval=1   mult=(File=LoadShape_33.csv)     action=normalize
+New LoadShape.LoadShape34 npts=10080   minterval=1   mult=(File=LoadShape_34.csv)     action=normalize
+New LoadShape.LoadShape35 npts=10080   minterval=1   mult=(File=LoadShape_35.csv)     action=normalize
+New LoadShape.LoadShape36 npts=10080   minterval=1   mult=(File=LoadShape_36.csv)     action=normalize
+New LoadShape.LoadShape37 npts=10080   minterval=1   mult=(File=LoadShape_37.csv)     action=normalize
+New LoadShape.LoadShape38 npts=10080   minterval=1   mult=(File=LoadShape_38.csv)     action=normalize
+New LoadShape.LoadShape39 npts=10080   minterval=1   mult=(File=LoadShape_39.csv)     action=normalize
+New LoadShape.LoadShape40 npts=10080   minterval=1   mult=(File=LoadShape_40.csv)     action=normalize
+New LoadShape.LoadShape41 npts=10080   minterval=1   mult=(File=LoadShape_41.csv)     action=normalize
+New LoadShape.LoadShape42 npts=10080   minterval=1   mult=(File=LoadShape_42.csv)     action=normalize
+New LoadShape.LoadShape43 npts=10080   minterval=1   mult=(File=LoadShape_43.csv)     action=normalize
+New LoadShape.LoadShape44 npts=10080   minterval=1   mult=(File=LoadShape_44.csv)     action=normalize
+New LoadShape.LoadShape45 npts=10080   minterval=1   mult=(File=LoadShape_45.csv)     action=normalize
+New LoadShape.LoadShape46 npts=10080   minterval=1   mult=(File=LoadShape_46.csv)     action=normalize
+New LoadShape.LoadShape47 npts=10080   minterval=1   mult=(File=LoadShape_47.csv)     action=normalize
+New LoadShape.LoadShape48 npts=10080   minterval=1   mult=(File=LoadShape_48.csv)     action=normalize
+New LoadShape.LoadShape49 npts=10080   minterval=1   mult=(File=LoadShape_49.csv)     action=normalize
+New LoadShape.LoadShape50 npts=10080   minterval=1   mult=(File=LoadShape_50.csv)     action=normalize
+New LoadShape.LoadShape51 npts=10080   minterval=1   mult=(File=LoadShape_51.csv)     action=normalize
+New LoadShape.LoadShape52 npts=10080   minterval=1   mult=(File=LoadShape_52.csv)     action=normalize
+New LoadShape.LoadShape53 npts=10080   minterval=1   mult=(File=LoadShape_53.csv)     action=normalize
+New LoadShape.LoadShape54 npts=10080   minterval=1   mult=(File=LoadShape_54.csv)     action=normalize
+New LoadShape.LoadShape55 npts=10080   minterval=1   mult=(File=LoadShape_55.csv)     action=normalize
+New LoadShape.LoadShape56 npts=10080   minterval=1   mult=(File=LoadShape_56.csv)     action=normalize
+New LoadShape.LoadShape57 npts=10080   minterval=1   mult=(File=LoadShape_57.csv)     action=normalize
+New LoadShape.LoadShape58 npts=10080   minterval=1   mult=(File=LoadShape_58.csv)     action=normalize
+New LoadShape.LoadShape59 npts=10080   minterval=1   mult=(File=LoadShape_59.csv)     action=normalize
+New LoadShape.LoadShape60 npts=10080   minterval=1   mult=(File=LoadShape_60.csv)     action=normalize
+New LoadShape.LoadShape61 npts=10080   minterval=1   mult=(File=LoadShape_61.csv)     action=normalize
+New LoadShape.LoadShape62 npts=10080   minterval=1   mult=(File=LoadShape_62.csv)     action=normalize
+New LoadShape.LoadShape63 npts=10080   minterval=1   mult=(File=LoadShape_63.csv)     action=normalize
+New LoadShape.LoadShape64 npts=10080   minterval=1   mult=(File=LoadShape_64.csv)     action=normalize
+New LoadShape.LoadShape65 npts=10080   minterval=1   mult=(File=LoadShape_65.csv)     action=normalize
+New LoadShape.LoadShape66 npts=10080   minterval=1   mult=(File=LoadShape_66.csv)     action=normalize
+New LoadShape.LoadShape67 npts=10080   minterval=1   mult=(File=LoadShape_67.csv)     action=normalize
+New LoadShape.LoadShape68 npts=10080   minterval=1   mult=(File=LoadShape_68.csv)     action=normalize
+New LoadShape.LoadShape69 npts=10080   minterval=1   mult=(File=LoadShape_69.csv)     action=normalize
+New LoadShape.LoadShape70 npts=10080   minterval=1   mult=(File=LoadShape_70.csv)     action=normalize
+New LoadShape.LoadShape71 npts=10080   minterval=1   mult=(File=LoadShape_71.csv)     action=normalize
+New LoadShape.LoadShape72 npts=10080   minterval=1   mult=(File=LoadShape_72.csv)     action=normalize
+New LoadShape.LoadShape73 npts=10080   minterval=1   mult=(File=LoadShape_73.csv)     action=normalize
+New LoadShape.LoadShape74 npts=10080   minterval=1   mult=(File=LoadShape_74.csv)     action=normalize
+New LoadShape.LoadShape75 npts=10080   minterval=1   mult=(File=LoadShape_75.csv)     action=normalize
+New LoadShape.LoadShape76 npts=10080   minterval=1   mult=(File=LoadShape_76.csv)     action=normalize
+New LoadShape.LoadShape77 npts=10080   minterval=1   mult=(File=LoadShape_77.csv)     action=normalize
+New LoadShape.LoadShape78 npts=10080   minterval=1   mult=(File=LoadShape_78.csv)     action=normalize
+New LoadShape.LoadShape79 npts=10080   minterval=1   mult=(File=LoadShape_79.csv)     action=normalize
+New LoadShape.LoadShape80 npts=10080   minterval=1   mult=(File=LoadShape_80.csv)     action=normalize
+New LoadShape.LoadShape81 npts=10080   minterval=1   mult=(File=LoadShape_81.csv)     action=normalize
+New LoadShape.LoadShape82 npts=10080   minterval=1   mult=(File=LoadShape_82.csv)     action=normalize
+New LoadShape.LoadShape83 npts=10080   minterval=1   mult=(File=LoadShape_83.csv)     action=normalize
+New LoadShape.LoadShape84 npts=10080   minterval=1   mult=(File=LoadShape_84.csv)     action=normalize
+New LoadShape.LoadShape85 npts=10080   minterval=1   mult=(File=LoadShape_85.csv)     action=normalize
+New LoadShape.LoadShape86 npts=10080   minterval=1   mult=(File=LoadShape_86.csv)     action=normalize
+New LoadShape.LoadShape87 npts=10080   minterval=1   mult=(File=LoadShape_87.csv)     action=normalize
+New LoadShape.LoadShape88 npts=10080   minterval=1   mult=(File=LoadShape_88.csv)     action=normalize
+New LoadShape.LoadShape89 npts=10080   minterval=1   mult=(File=LoadShape_89.csv)     action=normalize
+New LoadShape.LoadShape90 npts=10080   minterval=1   mult=(File=LoadShape_90.csv)     action=normalize
+New LoadShape.LoadShape91 npts=10080   minterval=1   mult=(File=LoadShape_91.csv)     action=normalize
+New LoadShape.LoadShape92 npts=10080   minterval=1   mult=(File=LoadShape_92.csv)     action=normalize
+New LoadShape.LoadShape93 npts=10080   minterval=1   mult=(File=LoadShape_93.csv)     action=normalize
+New LoadShape.LoadShape94 npts=10080   minterval=1   mult=(File=LoadShape_94.csv)     action=normalize
+New LoadShape.LoadShape95 npts=10080   minterval=1   mult=(File=LoadShape_95.csv)     action=normalize
+New LoadShape.LoadShape96 npts=10080   minterval=1   mult=(File=LoadShape_96.csv)     action=normalize
+New LoadShape.LoadShape97 npts=10080   minterval=1   mult=(File=LoadShape_97.csv)     action=normalize
+New LoadShape.LoadShape98 npts=10080   minterval=1   mult=(File=LoadShape_98.csv)     action=normalize
+New LoadShape.LoadShape99 npts=10080   minterval=1   mult=(File=LoadShape_99.csv)     action=normalize
+New LoadShape.LoadShape100 npts=10080   minterval=1   mult=(File=LoadShape_100.csv)     action=normalize
+New LoadShape.LoadShape101 npts=10080   minterval=1   mult=(File=LoadShape_101.csv)     action=normalize
+New LoadShape.LoadShape102 npts=10080   minterval=1   mult=(File=LoadShape_102.csv)     action=normalize
+New LoadShape.LoadShape103 npts=10080   minterval=1   mult=(File=LoadShape_103.csv)     action=normalize
+New LoadShape.LoadShape104 npts=10080   minterval=1   mult=(File=LoadShape_104.csv)     action=normalize
+New LoadShape.LoadShape105 npts=10080   minterval=1   mult=(File=LoadShape_105.csv)     action=normalize
+New LoadShape.LoadShape106 npts=10080   minterval=1   mult=(File=LoadShape_106.csv)     action=normalize
+New LoadShape.LoadShape107 npts=10080   minterval=1   mult=(File=LoadShape_107.csv)     action=normalize
+New LoadShape.LoadShape108 npts=10080   minterval=1   mult=(File=LoadShape_108.csv)     action=normalize
+New LoadShape.LoadShape109 npts=10080   minterval=1   mult=(File=LoadShape_109.csv)     action=normalize
+New LoadShape.LoadShape110 npts=10080   minterval=1   mult=(File=LoadShape_110.csv)     action=normalize
+New LoadShape.LoadShape111 npts=10080   minterval=1   mult=(File=LoadShape_111.csv)     action=normalize
+New LoadShape.LoadShape112 npts=10080   minterval=1   mult=(File=LoadShape_112.csv)     action=normalize
+New LoadShape.LoadShape113 npts=10080   minterval=1   mult=(File=LoadShape_113.csv)     action=normalize
+New LoadShape.LoadShape114 npts=10080   minterval=1   mult=(File=LoadShape_114.csv)     action=normalize
+New LoadShape.LoadShape115 npts=10080   minterval=1   mult=(File=LoadShape_115.csv)     action=normalize
+New LoadShape.LoadShape116 npts=10080   minterval=1   mult=(File=LoadShape_116.csv)     action=normalize
+New LoadShape.LoadShape117 npts=10080   minterval=1   mult=(File=LoadShape_117.csv)     action=normalize
+New LoadShape.LoadShape118 npts=10080   minterval=1   mult=(File=LoadShape_118.csv)     action=normalize
+New LoadShape.LoadShape119 npts=10080   minterval=1   mult=(File=LoadShape_119.csv)     action=normalize
+New LoadShape.LoadShape120 npts=10080   minterval=1   mult=(File=LoadShape_120.csv)     action=normalize
+New LoadShape.LoadShape121 npts=10080   minterval=1   mult=(File=LoadShape_121.csv)     action=normalize
+New LoadShape.LoadShape122 npts=10080   minterval=1   mult=(File=LoadShape_122.csv)     action=normalize
+
+
+
+! spot loads
+
+New Load.S1a   Bus1=1.1    Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape1   vminpu=0.60 vmaxpu=1.40
+New Load.S2b   Bus1=2.2    Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape2   vminpu=0.60 vmaxpu=1.40
+New Load.S3c   Bus1=3.3    Phases=1 Conn=Wye   Model=1 kV=2.4   kW=5.0   kvar=4.0   duty=LoadShape3   vminpu=0.60 vmaxpu=1.40 
+New Load.S4c   Bus1=4.3    Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape4   vminpu=0.60 vmaxpu=1.40  
+New Load.S5c   Bus1=5.3    Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape5   vminpu=0.60 vmaxpu=1.40  
+New Load.S6c   Bus1=6.3    Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape6   vminpu=0.60 vmaxpu=1.40  
+New Load.S7a   Bus1=7.1    Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape7   vminpu=0.60 vmaxpu=1.40  
+New Load.S8    Bus1=8      Phases=3 Conn=Wye   Model=1 kV=4.160 kW=10.0  kvar=10.0  duty=LoadShape8   vminpu=0.60 vmaxpu=1.40 
+New Load.S9a   Bus1=9.1    Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape9   vminpu=0.60 vmaxpu=1.40  
+New Load.S10a  Bus1=10.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape10  vminpu=0.60 vmaxpu=1.40  
+New Load.S11a  Bus1=11.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape11  vminpu=0.60 vmaxpu=1.40  
+New Load.S12b  Bus1=12.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape12  vminpu=0.60 vmaxpu=1.40  
+New Load.S13   Bus1=13     Phases=3 Conn=Wye   Model=1 kV=4.160 kW=10.0  kvar=10.0  duty=LoadShape13  vminpu=0.60 vmaxpu=1.40 
+New Load.S14a  Bus1=14.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=5.0   kvar=4.0   duty=LoadShape14  vminpu=0.60 vmaxpu=1.40  
+New Load.S15c  Bus1=15.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=5.0   kvar=4.0   duty=LoadShape15  vminpu=0.60 vmaxpu=1.40  
+New Load.S16c  Bus1=16.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape16  vminpu=0.60 vmaxpu=1.40  
+New Load.S17c  Bus1=17.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape17  vminpu=0.60 vmaxpu=1.40 
+
+New Load.S34c  Bus1=34.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape18  vminpu=0.60 vmaxpu=1.40  
+
+New Load.S18   Bus1=18     Phases=3 Conn=Wye   Model=1 kV=4.160 kW=10.0  kvar=10.0  duty=LoadShape19  vminpu=0.60 vmaxpu=1.40 
+New Load.S19a  Bus1=19.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape20  vminpu=0.60 vmaxpu=1.40  
+New Load.S20a  Bus1=20.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape21  vminpu=0.60 vmaxpu=1.40 
+New Load.S21   Bus1=21     Phases=3 Conn=Wye   Model=1 kV=4.160 kW=10.0  kvar=10.0  duty=LoadShape22  vminpu=0.60 vmaxpu=1.40 
+New Load.S22b  Bus1=22.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape23  vminpu=0.60 vmaxpu=1.40  
+New Load.S23   Bus1=23     Phases=3 Conn=Wye   Model=1 kV=4.160 kW=10.0  kvar=10.0  duty=LoadShape24  vminpu=0.60 vmaxpu=1.40 
+New Load.S24c  Bus1=24.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape25  vminpu=0.60 vmaxpu=1.40 
+New Load.S25   Bus1=25     Phases=3 Conn=Wye   Model=1 kV=4.160 kW=10.0  kvar=10.0  duty=LoadShape26  vminpu=0.60 vmaxpu=1.40 
+New Load.S26c  Bus1=26.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=5.0   kvar=4.0   duty=LoadShape27  vminpu=0.60 vmaxpu=1.40 
+New Load.S27a  Bus1=27.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=5.0   kvar=4.0   duty=LoadShape28  vminpu=0.60 vmaxpu=1.40  
+New Load.S28a  Bus1=28.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape29  vminpu=0.60 vmaxpu=1.40  
+New Load.S29a  Bus1=29.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape30  vminpu=0.60 vmaxpu=1.40  
+New Load.S30c  Bus1=30.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape31  vminpu=0.60 vmaxpu=1.40  
+New Load.S31c  Bus1=31.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape32  vminpu=0.60 vmaxpu=1.40  
+New Load.S32c  Bus1=32.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape33  vminpu=0.60 vmaxpu=1.40  
+New Load.S33a  Bus1=33.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape34  vminpu=0.60 vmaxpu=1.40 
+
+New Load.S250   Bus1=250     Phases=3 Conn=Wye   Model=1 kV=4.160 kW=10.0  kvar=10.0  duty=LoadShape35  vminpu=0.60 vmaxpu=1.40
+New Load.S135   Bus1=135     Phases=3 Conn=Wye   Model=1 kV=4.160 kW=10.0  kvar=10.0  duty=LoadShape36  vminpu=0.60 vmaxpu=1.40 
+
+New Load.S35a  Bus1=35.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape37  vminpu=0.60 vmaxpu=1.40 
+New Load.S36a  Bus1=36.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=5.0   kvar=4.0   duty=LoadShape38  vminpu=0.60 vmaxpu=1.40  
+New Load.S37a  Bus1=37.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape39  vminpu=0.60 vmaxpu=1.40  
+New Load.S38b  Bus1=38.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape40  vminpu=0.60 vmaxpu=1.40  
+New Load.S39b  Bus1=39.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape41  vminpu=0.60 vmaxpu=1.40 
+
+New Load.S40   Bus1=40     Phases=3 Conn=Wye   Model=1 kV=4.160 kW=10.0  kvar=10.0  duty=LoadShape42  vminpu=0.60 vmaxpu=1.40 
+New Load.S41c  Bus1=41.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape43  vminpu=0.60 vmaxpu=1.40  
+New Load.S42a  Bus1=42.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape44  vminpu=0.60 vmaxpu=1.40  
+New Load.S43b  Bus1=43.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape45  vminpu=0.60 vmaxpu=1.40  
+New Load.S44   Bus1=44     Phases=3 Conn=Wye   Model=1 kV=4.160 kW=10.0  kvar=10.0  duty=LoadShape46  vminpu=0.60 vmaxpu=1.40 
+New Load.S45a  Bus1=45.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape47  vminpu=0.60 vmaxpu=1.40  
+New Load.S46a  Bus1=46.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape48  vminpu=0.60 vmaxpu=1.40  
+New Load.S47   Bus1=47     Phases=3 Conn=Wye   Model=1 kV=4.160 kW=105.0 kvar=75.0  duty=LoadShape49  vminpu=0.60 vmaxpu=1.40  
+New Load.S48   Bus1=48     Phases=3 Conn=Wye   Model=1 kV=4.160 kW=210.0 kVAR=150.0  duty=LoadShape50  vminpu=0.60 vmaxpu=1.40 
+New Load.S49a  Bus1=49.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=35.0  kvar=25.0  duty=LoadShape51  vminpu=0.60 vmaxpu=1.40  
+New Load.S49b  Bus1=49.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=70.0  kvar=50.0  duty=LoadShape51  vminpu=0.60 vmaxpu=1.40  
+New Load.S49c  Bus1=49.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=35.0  kvar=20.0  duty=LoadShape51  vminpu=0.60 vmaxpu=1.40  
+New Load.S50c  Bus1=50.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape52  vminpu=0.60 vmaxpu=1.40  
+New Load.S51a  Bus1=51.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape53  vminpu=0.60 vmaxpu=1.40 
+
+New Load.S151   Bus1=151     Phases=3 Conn=Wye   Model=1 kV=4.160 kW=10.0  kvar=10.0  duty=LoadShape54  vminpu=0.60 vmaxpu=1.40 
+
+New Load.S52a  Bus1=52.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape55  vminpu=0.60 vmaxpu=1.40  
+New Load.S53a  Bus1=53.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape56  vminpu=0.60 vmaxpu=1.40
+New Load.S54   Bus1=54     Phases=3 Conn=Wye   Model=1 kV=4.160 kW=10.0  kvar=10.0  duty=LoadShape57  vminpu=0.60 vmaxpu=1.40   
+New Load.S55a  Bus1=55.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape58  vminpu=0.60 vmaxpu=1.40  
+New Load.S56b  Bus1=56.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape59  vminpu=0.60 vmaxpu=1.40  
+New Load.S57   Bus1=57     Phases=3 Conn=Wye   Model=1 kV=4.160 kW=10.0  kvar=10.0  duty=LoadShape60  vminpu=0.60 vmaxpu=1.40 
+New Load.S58b  Bus1=58.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape61  vminpu=0.60 vmaxpu=1.40  
+New Load.S59b  Bus1=59.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape62  vminpu=0.60 vmaxpu=1.40  
+New Load.S60a  Bus1=60.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape63  vminpu=0.60 vmaxpu=1.40  
+New Load.S61   Bus1=61     Phases=3 Conn=Wye   Model=1 kV=4.160 kW=10.0  kvar=10.0  duty=LoadShape64  vminpu=0.60 vmaxpu=1.40
+New Load.S62c  Bus1=62.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape65  vminpu=0.60 vmaxpu=1.40  
+New Load.S63a  Bus1=63.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape66  vminpu=0.60 vmaxpu=1.40  
+New Load.S64b  Bus1=64.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=75.0  kvar=35.0  duty=LoadShape67  vminpu=0.60 vmaxpu=1.40  
+New Load.S65a  Bus1=65.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=35.0  kvar=25.0  duty=LoadShape68  vminpu=0.60 vmaxpu=1.40  
+New Load.S65b  Bus1=65.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=35.0  kvar=25.0  duty=LoadShape68  vminpu=0.60 vmaxpu=1.40  
+New Load.S65c  Bus1=65.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=70.0  kvar=50.0  duty=LoadShape68  vminpu=0.60 vmaxpu=1.40  
+New Load.S66c  Bus1=66.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=75.0  kvar=35.0  duty=LoadShape69  vminpu=0.60 vmaxpu=1.40 
+
+New Load.S152   Bus1=152     Phases=3 Conn=Wye   Model=1 kV=4.160 kW=10.0  kvar=10.0  duty=LoadShape70  vminpu=0.60 vmaxpu=1.40 
+New Load.S160   Bus1=160     Phases=3 Conn=Wye   Model=1 kV=4.160 kW=10.0  kvar=10.0  duty=LoadShape71  vminpu=0.60 vmaxpu=1.40 
+
+New Load.S67   Bus1=67     Phases=3 Conn=Wye   Model=1 kV=4.160 kW=10.0  kvar=10.0  duty=LoadShape72  vminpu=0.60 vmaxpu=1.40
+New Load.S68a  Bus1=68.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape73  vminpu=0.60 vmaxpu=1.40  
+New Load.S69a  Bus1=69.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape74  vminpu=0.60 vmaxpu=1.40  
+New Load.S70a  Bus1=70.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape75  vminpu=0.60 vmaxpu=1.40  
+New Load.S71a  Bus1=71.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape76  vminpu=0.60 vmaxpu=1.40
+New Load.S72   Bus1=72     Phases=3 Conn=Wye   Model=1 kV=4.160 kW=10.0  kvar=10.0  duty=LoadShape77  vminpu=0.60 vmaxpu=1.40  
+New Load.S73c  Bus1=73.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape78  vminpu=0.60 vmaxpu=1.40  
+New Load.S74c  Bus1=74.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape79  vminpu=0.60 vmaxpu=1.40  
+New Load.S75c  Bus1=75.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape80  vminpu=0.60 vmaxpu=1.40  
+New Load.S76a  Bus1=76.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=35.0  kvar=30.0  duty=LoadShape81  vminpu=0.60 vmaxpu=1.40  
+New Load.S76b  Bus1=76.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=140.0 kvar=70.0   duty=LoadShape81  vminpu=0.60 vmaxpu=1.40  
+New Load.S76c  Bus1=76.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=70.0  kvar=50.0  duty=LoadShape81  vminpu=0.60 vmaxpu=1.40  
+New Load.S77b  Bus1=77.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape82  vminpu=0.60 vmaxpu=1.40 
+New Load.S78   Bus1=78     Phases=3 Conn=Wye   Model=1 kV=4.160 kW=60.0  kvar=40.0  duty=LoadShape83  vminpu=0.60 vmaxpu=1.40 
+New Load.S79a  Bus1=79.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape84  vminpu=0.60 vmaxpu=1.40  
+New Load.S80b  Bus1=80.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape85  vminpu=0.60 vmaxpu=1.40  
+New Load.S81   Bus1=81     Phases=3 Conn=Wye   Model=1 kV=4.160 kW=60.0  kvar=40.0  duty=LoadShape86  vminpu=0.60 vmaxpu=1.40
+New Load.S82a  Bus1=82.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape87  vminpu=0.60 vmaxpu=1.40  
+New Load.S83c  Bus1=83.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape88  vminpu=0.60 vmaxpu=1.40  
+New Load.S84c  Bus1=84.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape89  vminpu=0.60 vmaxpu=1.40  
+New Load.S85c  Bus1=85.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape90  vminpu=0.60 vmaxpu=1.40  
+New Load.S86b  Bus1=86.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape91  vminpu=0.60 vmaxpu=1.40  
+New Load.S87b  Bus1=87.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape92  vminpu=0.60 vmaxpu=1.40  
+New Load.S88a  Bus1=88.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape93  vminpu=0.60 vmaxpu=1.40  
+New Load.S89   Bus1=89     Phases=3 Conn=Wye   Model=1 kV=4.160 kW=10.0  kvar=10.0  duty=LoadShape94  vminpu=0.60 vmaxpu=1.40
+New Load.S90b  Bus1=90.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape95  vminpu=0.60 vmaxpu=1.40
+New Load.S91   Bus1=91     Phases=3 Conn=Wye   Model=1 kV=4.160 kW=55.0  kvar=40.0  duty=LoadShape96  vminpu=0.60 vmaxpu=1.40  
+New Load.S92c  Bus1=92.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape97  vminpu=0.60 vmaxpu=1.40 
+New Load.S93   Bus1=93     Phases=3 Conn=Wye   Model=1 kV=4.160 kW=10.0  kvar=10.0  duty=LoadShape98  vminpu=0.60 vmaxpu=1.40 
+New Load.S94a  Bus1=94.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape99  vminpu=0.60 vmaxpu=1.40  
+New Load.S95b  Bus1=95.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape100  vminpu=0.60 vmaxpu=1.40  
+New Load.S96b  Bus1=96.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape101  vminpu=0.60 vmaxpu=1.40 
+New Load.S97   Bus1=97     Phases=3 Conn=Wye   Model=1 kV=4.160 kW=10.0  kvar=10.0  duty=LoadShape102  vminpu=0.60 vmaxpu=1.40 
+New Load.S98a  Bus1=98.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape103  vminpu=0.60 vmaxpu=1.40  
+New Load.S99b  Bus1=99.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape104  vminpu=0.60 vmaxpu=1.40  
+New Load.S100c Bus1=100.3  Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape105  vminpu=0.60 vmaxpu=1.40 
+
+New Load.S450   Bus1=450     Phases=3 Conn=Wye   Model=1 kV=4.160 kW=10.0  kvar=10.0  duty=LoadShape106  vminpu=0.60 vmaxpu=1.40 
+New Load.S197   Bus1=197     Phases=3 Conn=Wye   Model=1 kV=4.160 kW=10.0  kvar=10.0  duty=LoadShape107  vminpu=0.60 vmaxpu=1.40 
+
+New Load.S101  Bus1=101    Phases=3 Conn=Wye   Model=1 kV=4.160 kW=10.0  kvar=10.0  duty=LoadShape108  vminpu=0.60 vmaxpu=1.40 
+New Load.S102c Bus1=102.3  Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape109  vminpu=0.60 vmaxpu=1.40  
+New Load.S103c Bus1=103.3  Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape110  vminpu=0.60 vmaxpu=1.40  
+New Load.S104c Bus1=104.3  Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape111  vminpu=0.60 vmaxpu=1.40
+New Load.S105  Bus1=105    Phases=3 Conn=Wye   Model=1 kV=4.160 kW=10.0  kvar=10.0  duty=LoadShape112  vminpu=0.60 vmaxpu=1.40  
+New Load.S106b Bus1=106.2  Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape113  vminpu=0.60 vmaxpu=1.40  
+New Load.S107b Bus1=107.2  Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0  duty=LoadShape114  vminpu=0.60 vmaxpu=1.40
+New Load.S108  Bus1=108    Phases=3 Conn=Wye   Model=1 kV=4.160 kW=10.0  kvar=10.0  duty=LoadShape115  vminpu=0.60 vmaxpu=1.40
+New Load.S109a Bus1=109.1  Phases=1 Conn=Wye   Model=1 kV=2.4   kW=10.0  kvar=10.0  duty=LoadShape116  vminpu=0.60 vmaxpu=1.40
+New Load.S110a Bus1=110.1  Phases=1 Conn=Wye   Model=1 kV=2.4   kW=5.0   kvar=4.0   duty=LoadShape117  vminpu=0.60 vmaxpu=1.40
+New Load.S111a Bus1=111.1  Phases=1 Conn=Wye   Model=1 kV=2.4   kW=10.0  kvar=10.0  duty=LoadShape118  vminpu=0.60 vmaxpu=1.40  
+New Load.S112a Bus1=112.1  Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape119  vminpu=0.60 vmaxpu=1.40  
+New Load.S113a Bus1=113.1  Phases=1 Conn=Wye   Model=1 kV=2.4   kW=10.0  kvar=10.0  duty=LoadShape120  vminpu=0.60 vmaxpu=1.40  
+New Load.S114a Bus1=114.1  Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0  duty=LoadShape121  vminpu=0.60 vmaxpu=1.40  
+
+New Load.S300   Bus1=300     Phases=3 Conn=Wye   Model=1 kV=4.160 kW=10.0  kvar=10.0  duty=LoadShape122  vminpu=0.60 vmaxpu=1.40 
+
+
+
+
+
+
+
+
+////////////////////////////////////////////// Monitors
+
+New Monitor.line13_18p  element=Line.L13   terminal=1 mode=1 ppolar=no
+New Monitor.line13_152p element=Line.L13_1 terminal=1 mode=1 ppolar=no
+New Monitor.line35_40p  element=Line.L36        terminal=1 mode=1 ppolar=no
+New Monitor.line160_67p element=Line.L117  terminal=1 mode=1 ppolar=no
+New Monitor.line67_72p  element=Line.L67   terminal=1 mode=1 ppolar=no
+New Monitor.line197_101p element=Line.L118  terminal=1 mode=1 ppolar=no
+New Monitor.linePCCp     element=Line.L115  terminal=1 mode=1 ppolar=no
+
+
+
+
+New Monitor.pv1p  element=PVSystem.PV1  terminal=1 mode=1  ppolar=no
+New Monitor.pv2p  element=PVSystem.PV2  terminal=1 mode=1  ppolar=no
+New Monitor.pv4p  element=PVSystem.PV4  terminal=1 mode=1  ppolar=no
+New Monitor.pv5p  element=PVSystem.PV5  terminal=1 mode=1  ppolar=no
+New Monitor.pv6p  element=PVSystem.PV6  terminal=1 mode=1  ppolar=no
+New Monitor.pv7p  element=PVSystem.PV7  terminal=1 mode=1  ppolar=no
+New Monitor.pv8p  element=PVSystem.PV8  terminal=1 mode=1  ppolar=no
+New Monitor.pv9p  element=PVSystem.PV9  terminal=1 mode=1  ppolar=no
+New Monitor.pv11p element=PVSystem.PV11 terminal=1 mode=1  ppolar=no
+New Monitor.pv13p element=PVSystem.PV13 terminal=1 mode=1  ppolar=no
+New Monitor.pv15p element=PVSystem.PV15 terminal=1 mode=1  ppolar=no
+New Monitor.pv17p element=PVSystem.PV17 terminal=1 mode=1  ppolar=no
+
+
+New Monitor.pv18p element=PVSystem.PV18 terminal=1 mode=1  ppolar=no
+New Monitor.pv20p element=PVSystem.PV20 terminal=1 mode=1  ppolar=no
+New Monitor.pv21p element=PVSystem.PV21 terminal=1 mode=1  ppolar=no
+New Monitor.pv22p element=PVSystem.PV22 terminal=1 mode=1  ppolar=no
+New Monitor.pv23p element=PVSystem.PV23 terminal=1 mode=1  ppolar=no
+New Monitor.pv26p element=PVSystem.PV26 terminal=1 mode=1  ppolar=no
+New Monitor.pv27p element=PVSystem.PV27 terminal=1 mode=1  ppolar=no
+New Monitor.pv28p element=PVSystem.PV28 terminal=1 mode=1  ppolar=no
+New Monitor.pv29p element=PVSystem.PV29 terminal=1 mode=1  ppolar=no
+New Monitor.pv32p element=PVSystem.PV32 terminal=1 mode=1  ppolar=no
+New Monitor.pv250p element=PVSystem.PV250 terminal=1 mode=1  ppolar=no
+New Monitor.pv135p element=PVSystem.PV135 terminal=1 mode=1  ppolar=no
+New Monitor.pv39p element=PVSystem.PV39 terminal=1 mode=1  ppolar=no
+
+
+
+New Monitor.pv41p element=PVSystem.PV41 terminal=1 mode=1  ppolar=no
+New Monitor.pv43p element=PVSystem.PV43 terminal=1 mode=1  ppolar=no
+New Monitor.pv44p element=PVSystem.PV44 terminal=1 mode=1  ppolar=no
+New Monitor.pv45p element=PVSystem.PV45 terminal=1 mode=1  ppolar=no
+New Monitor.pv46p element=PVSystem.PV46 terminal=1 mode=1  ppolar=no
+New Monitor.pv47p element=PVSystem.PV47 terminal=1 mode=1  ppolar=no
+New Monitor.pv48p element=PVSystem.PV48 terminal=1 mode=1  ppolar=no
+New Monitor.pv50p element=PVSystem.PV50 terminal=1 mode=1  ppolar=no
+New Monitor.pv51p element=PVSystem.PV51 terminal=1 mode=1  ppolar=no
+
+New Monitor.pv53p element=PVSystem.PV53 terminal=1 mode=1  ppolar=no
+New Monitor.pv54p element=PVSystem.PV54 terminal=1 mode=1  ppolar=no
+New Monitor.pv56p element=PVSystem.PV56 terminal=1 mode=1  ppolar=no
+New Monitor.pv57p element=PVSystem.PV57 terminal=1 mode=1  ppolar=no
+New Monitor.pv59p element=PVSystem.PV59 terminal=1 mode=1  ppolar=no
+New Monitor.pv152p element=PVSystem.PV152 terminal=1 mode=1  ppolar=no
+New Monitor.pv60p element=PVSystem.PV60 terminal=1 mode=1  ppolar=no
+New Monitor.pv61p element=PVSystem.PV61 terminal=1 mode=1  ppolar=no
+New Monitor.pv63p element=PVSystem.PV63 terminal=1 mode=1  ppolar=no
+New Monitor.pv65p element=PVSystem.PV65 terminal=1 mode=1  ppolar=no
+New Monitor.pv160p element=PVSystem.PV160 terminal=1 mode=1  ppolar=no
+
+
+New Monitor.pv67p element=PVSystem.PV67 terminal=1 mode=1  ppolar=no
+New Monitor.pv69p element=PVSystem.PV69 terminal=1 mode=1  ppolar=no
+New Monitor.pv71p element=PVSystem.PV71 terminal=1 mode=1  ppolar=no
+New Monitor.pv97p element=PVSystem.PV97 terminal=1 mode=1  ppolar=no
+New Monitor.pv98p element=PVSystem.PV98 terminal=1 mode=1  ppolar=no
+New Monitor.pv450p element=PVSystem.PV450 terminal=1 mode=1  ppolar=no
+New Monitor.pv197p element=PVSystem.PV197 terminal=1 mode=1  ppolar=no
+
+
+
+New Monitor.pv102p element=PVSystem.PV102 terminal=1 mode=1  ppolar=no
+New Monitor.pv103p element=PVSystem.PV103 terminal=1 mode=1  ppolar=no
+New Monitor.pv104p element=PVSystem.PV104 terminal=1 mode=1  ppolar=no
+New Monitor.pv106p element=PVSystem.PV106 terminal=1 mode=1  ppolar=no
+New Monitor.pv107p element=PVSystem.PV107 terminal=1 mode=1  ppolar=no
+New Monitor.pv109p element=PVSystem.PV109 terminal=1 mode=1  ppolar=no
+New Monitor.pv110p element=PVSystem.PV110 terminal=1 mode=1  ppolar=no
+New Monitor.pv111p element=PVSystem.PV111 terminal=1 mode=1  ppolar=no
+New Monitor.pv112p element=PVSystem.PV112 terminal=1 mode=1  ppolar=no
+New Monitor.pv113p element=PVSystem.PV113 terminal=1 mode=1  ppolar=no
+New Monitor.pv114p element=PVSystem.PV114 terminal=1 mode=1  ppolar=no
+
+
+
+
+New Monitor.pv73p element=PVSystem.PV73 terminal=1 mode=1  ppolar=no
+New Monitor.pv74p element=PVSystem.PV74 terminal=1 mode=1  ppolar=no
+New Monitor.pv75p element=PVSystem.PV75 terminal=1 mode=1  ppolar=no
+New Monitor.pv76p element=PVSystem.PV76 terminal=1 mode=1  ppolar=no
+New Monitor.pv77p element=PVSystem.PV77 terminal=1 mode=1  ppolar=no
+New Monitor.pv79p element=PVSystem.PV79 terminal=1 mode=1  ppolar=no
+New Monitor.pv80p element=PVSystem.PV80 terminal=1 mode=1  ppolar=no
+New Monitor.pv82p element=PVSystem.PV82 terminal=1 mode=1  ppolar=no
+New Monitor.pv83p element=PVSystem.PV83 terminal=1 mode=1  ppolar=no
+New Monitor.pv85p element=PVSystem.PV85 terminal=1 mode=1  ppolar=no
+New Monitor.pv87p element=PVSystem.PV87 terminal=1 mode=1  ppolar=no
+New Monitor.pv89p element=PVSystem.PV89 terminal=1 mode=1  ppolar=no
+New Monitor.pv90p element=PVSystem.PV90 terminal=1 mode=1  ppolar=no
+New Monitor.pv92p element=PVSystem.PV92 terminal=1 mode=1  ppolar=no
+New Monitor.pv93p element=PVSystem.PV93 terminal=1 mode=1  ppolar=no
+New Monitor.pv95p element=PVSystem.PV95 terminal=1 mode=1  ppolar=no
+New Monitor.pv96p element=PVSystem.PV96 terminal=1 mode=1  ppolar=no
+
+
+
+
+
+
+
+
+
+
+New Monitor.load1p element=Load.S1a terminal=1 mode=1 ppolar=no
+New Monitor.load2p element=Load.S2b terminal=1 mode=1 ppolar=no
+New Monitor.load3p element=Load.S3c terminal=1 mode=1 ppolar=no
+New Monitor.load4p element=Load.S4c terminal=1 mode=1 ppolar=no
+New Monitor.load5p element=Load.S5c terminal=1 mode=1 ppolar=no
+New Monitor.load6p element=Load.S6c terminal=1 mode=1 ppolar=no
+New Monitor.load7p element=Load.S7a terminal=1 mode=1 ppolar=no
+New Monitor.load8p element=Load.S8 terminal=1 mode=1 ppolar=no
+New Monitor.load9p element=Load.S9a terminal=1 mode=1 ppolar=no
+New Monitor.load10p element=Load.S10a terminal=1 mode=1 ppolar=no
+New Monitor.load11p element=Load.S11a terminal=1 mode=1 ppolar=no
+New Monitor.load12p element=Load.S12b terminal=1 mode=1 ppolar=no
+New Monitor.load13p element=Load.S13 terminal=1 mode=1 ppolar=no
+New Monitor.load14p element=Load.S14a terminal=1 mode=1 ppolar=no
+New Monitor.load15p element=Load.S15c terminal=1 mode=1 ppolar=no
+New Monitor.load16p element=Load.S16c terminal=1 mode=1 ppolar=no
+New Monitor.load17p element=Load.S17c terminal=1 mode=1 ppolar=no
+New Monitor.load18p element=Load.S18 terminal=1 mode=1 ppolar=no
+New Monitor.load19p element=Load.S19a terminal=1 mode=1 ppolar=no
+New Monitor.load20p element=Load.S20a terminal=1 mode=1 ppolar=no
+New Monitor.load21p element=Load.S21 terminal=1 mode=1 ppolar=no
+New Monitor.load22p element=Load.S22b terminal=1 mode=1 ppolar=no
+New Monitor.load23p element=Load.S23 terminal=1 mode=1 ppolar=no
+New Monitor.load24p element=Load.S24c terminal=1 mode=1 ppolar=no
+New Monitor.load25p element=Load.S25 terminal=1 mode=1 ppolar=no
+New Monitor.load26p element=Load.S26c terminal=1 mode=1 ppolar=no
+New Monitor.load27p element=Load.S27a terminal=1 mode=1 ppolar=no
+New Monitor.load28p element=Load.S28a terminal=1 mode=1 ppolar=no
+New Monitor.load29p element=Load.S29a terminal=1 mode=1 ppolar=no
+New Monitor.load30p element=Load.S30c terminal=1 mode=1 ppolar=no
+New Monitor.load31p element=Load.S31c terminal=1 mode=1 ppolar=no
+New Monitor.load32p element=Load.S32c terminal=1 mode=1 ppolar=no
+New Monitor.load33p element=Load.S33a terminal=1 mode=1 ppolar=no
+New Monitor.load34p element=Load.S34c terminal=1 mode=1 ppolar=no
+New Monitor.load35p element=Load.S35a terminal=1 mode=1 ppolar=no
+New Monitor.load36p element=Load.S36a terminal=1 mode=1 ppolar=no
+New Monitor.load37p element=Load.S37a terminal=1 mode=1 ppolar=no
+New Monitor.load38p element=Load.S38b terminal=1 mode=1 ppolar=no
+New Monitor.load39p element=Load.S39b terminal=1 mode=1 ppolar=no
+New Monitor.load40p element=Load.S40 terminal=1 mode=1 ppolar=no
+New Monitor.load41p element=Load.S41c terminal=1 mode=1 ppolar=no
+New Monitor.load42p element=Load.S42a terminal=1 mode=1 ppolar=no
+New Monitor.load43p element=Load.S43b terminal=1 mode=1 ppolar=no
+New Monitor.load44p element=Load.S44 terminal=1 mode=1 ppolar=no
+New Monitor.load45p element=Load.S45a terminal=1 mode=1 ppolar=no
+New Monitor.load46p element=Load.S46a terminal=1 mode=1 ppolar=no
+New Monitor.load47p element=Load.S47 terminal=1 mode=1 ppolar=no
+New Monitor.load48p element=Load.S48 terminal=1 mode=1 ppolar=no
+New Monitor.load49ap element=Load.S49a terminal=1 mode=1 ppolar=no
+New Monitor.load49bp element=Load.S49b terminal=1 mode=1 ppolar=no
+New Monitor.load49cp element=Load.S49c terminal=1 mode=1 ppolar=no
+New Monitor.load50p element=Load.S50c terminal=1 mode=1 ppolar=no
+New Monitor.load51p element=Load.S51a terminal=1 mode=1 ppolar=no
+New Monitor.load52p element=Load.S52a terminal=1 mode=1 ppolar=no
+New Monitor.load53p element=Load.S53a terminal=1 mode=1 ppolar=no
+New Monitor.load54p element=Load.S54 terminal=1 mode=1 ppolar=no
+New Monitor.load55p element=Load.S55a terminal=1 mode=1 ppolar=no
+New Monitor.load56p element=Load.S56b terminal=1 mode=1 ppolar=no
+New Monitor.load57p element=Load.S57 terminal=1 mode=1 ppolar=no
+New Monitor.load58p element=Load.S58b terminal=1 mode=1 ppolar=no
+New Monitor.load59p element=Load.S59b terminal=1 mode=1 ppolar=no
+New Monitor.load60p element=Load.S60a terminal=1 mode=1 ppolar=no
+New Monitor.load61p element=Load.S61 terminal=1 mode=1 ppolar=no
+New Monitor.load62p element=Load.S62c terminal=1 mode=1 ppolar=no
+New Monitor.load63p element=Load.S63a terminal=1 mode=1 ppolar=no
+New Monitor.load64p element=Load.S64b terminal=1 mode=1 ppolar=no
+New Monitor.load65ap element=Load.S65a terminal=1 mode=1 ppolar=no
+New Monitor.load65bp element=Load.S65b terminal=1 mode=1 ppolar=no
+New Monitor.load65cp element=Load.S65c terminal=1 mode=1 ppolar=no
+New Monitor.load66p element=Load.S66c terminal=1 mode=1 ppolar=no
+New Monitor.load67p element=Load.S67 terminal=1 mode=1 ppolar=no
+New Monitor.load68p element=Load.S68a terminal=1 mode=1 ppolar=no
+New Monitor.load69p element=Load.S69a terminal=1 mode=1 ppolar=no
+New Monitor.load70p element=Load.S70a terminal=1 mode=1 ppolar=no
+New Monitor.load71p element=Load.S71a terminal=1 mode=1 ppolar=no
+New Monitor.load72p element=Load.S72 terminal=1 mode=1 ppolar=no
+New Monitor.load73p element=Load.S73c terminal=1 mode=1 ppolar=no
+New Monitor.load74p element=Load.S74c terminal=1 mode=1 ppolar=no
+New Monitor.load75p element=Load.S75c terminal=1 mode=1 ppolar=no
+New Monitor.load76ap element=Load.S76a terminal=1 mode=1 ppolar=no
+New Monitor.load76bp element=Load.S76b terminal=1 mode=1 ppolar=no
+New Monitor.load76cp element=Load.S76c terminal=1 mode=1 ppolar=no
+New Monitor.load77p element=Load.S77b terminal=1 mode=1 ppolar=no
+New Monitor.load78p element=Load.S78 terminal=1 mode=1 ppolar=no
+New Monitor.load79p element=Load.S79a terminal=1 mode=1 ppolar=no
+New Monitor.load80p element=Load.S80b terminal=1 mode=1 ppolar=no
+New Monitor.load81p element=Load.S81 terminal=1 mode=1 ppolar=no
+New Monitor.load82p element=Load.S82a terminal=1 mode=1 ppolar=no
+New Monitor.load83p element=Load.S83c terminal=1 mode=1 ppolar=no
+New Monitor.load84p element=Load.S84c terminal=1 mode=1 ppolar=no
+New Monitor.load85p element=Load.S85c terminal=1 mode=1 ppolar=no
+New Monitor.load86p element=Load.S86b terminal=1 mode=1 ppolar=no
+New Monitor.load87p element=Load.S87b terminal=1 mode=1 ppolar=no
+New Monitor.load88p element=Load.S88a terminal=1 mode=1 ppolar=no
+New Monitor.load89p element=Load.S89 terminal=1 mode=1 ppolar=no
+New Monitor.load90p element=Load.S90b terminal=1 mode=1 ppolar=no
+New Monitor.load91p element=Load.S91 terminal=1 mode=1 ppolar=no
+New Monitor.load92p element=Load.S92c terminal=1 mode=1 ppolar=no
+New Monitor.load93p element=Load.S93 terminal=1 mode=1 ppolar=no
+New Monitor.load94p element=Load.S94a terminal=1 mode=1 ppolar=no
+New Monitor.load95p element=Load.S95b terminal=1 mode=1 ppolar=no
+New Monitor.load96p element=Load.S96b terminal=1 mode=1 ppolar=no
+New Monitor.load97p element=Load.S97 terminal=1 mode=1 ppolar=no
+New Monitor.load98p element=Load.S98a terminal=1 mode=1 ppolar=no
+New Monitor.load99p element=Load.S99b terminal=1 mode=1 ppolar=no
+New Monitor.load100p element=Load.S100c terminal=1 mode=1 ppolar=no
+New Monitor.load101p element=Load.S101 terminal=1 mode=1 ppolar=no
+New Monitor.load102p element=Load.S102c terminal=1 mode=1 ppolar=no
+New Monitor.load103p element=Load.S103c terminal=1 mode=1 ppolar=no
+New Monitor.load104p element=Load.S104c terminal=1 mode=1 ppolar=no
+New Monitor.load105p element=Load.S105 terminal=1 mode=1 ppolar=no
+New Monitor.load106p element=Load.S106b terminal=1 mode=1 ppolar=no
+New Monitor.load107p element=Load.S107b terminal=1 mode=1 ppolar=no
+New Monitor.load108p element=Load.S108 terminal=1 mode=1 ppolar=no
+New Monitor.load109p element=Load.S109a terminal=1 mode=1 ppolar=no
+New Monitor.load110p element=Load.S110a terminal=1 mode=1 ppolar=no
+New Monitor.load111p element=Load.S111a terminal=1 mode=1 ppolar=no
+New Monitor.load112p element=Load.S112a terminal=1 mode=1 ppolar=no
+New Monitor.load113p element=Load.S113a terminal=1 mode=1 ppolar=no
+New Monitor.load114p element=Load.S114a terminal=1 mode=1 ppolar=no
+
+
+ 
+New Monitor.load250p element=Load.S250 terminal=1 mode=1 ppolar=no
+New Monitor.load135p element=Load.S135 terminal=1 mode=1 ppolar=no
+New Monitor.load151p element=Load.S151 terminal=1 mode=1 ppolar=no
+New Monitor.load152p element=Load.S152 terminal=1 mode=1 ppolar=no
+New Monitor.load160p element=Load.S160 terminal=1 mode=1 ppolar=no
+New Monitor.load197p element=Load.S197 terminal=1 mode=1 ppolar=no
+New Monitor.load300p element=Load.S300 terminal=1 mode=1 ppolar=no
+New Monitor.load450p element=Load.S450 terminal=1 mode=1 ppolar=no
+
+
+
+
+New Monitor.bus1v element=Load.S1a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus2v element=Load.S2b terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus3v element=Load.S3c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus4v element=Load.S4c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus5v element=Load.S5c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus6v element=Load.S6c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus7v element=Load.S7a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus8v element=Load.S8 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus9v element=Load.S9a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus10v element=Load.S10a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus11v element=Load.S11a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus12v element=Load.S12b terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus13v element=Load.S13 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus14v element=Load.S14a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus15v element=Load.S15c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus16v element=Load.S16c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus17v element=Load.S17c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus18v element=Load.S18 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus19v element=Load.S19a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus20v element=Load.S20a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus21v element=Load.S21 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus22v element=Load.S22b terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus23v element=Load.S23 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus24v element=Load.S24c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus25v element=Load.S25 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus26v element=Load.S26c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus27v element=Load.S27a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus28v element=Load.S28a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus29v element=Load.S29a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus30v element=Load.S30c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus31v element=Load.S31c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus32v element=Load.S32c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus33v element=Load.S33a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus34v element=Load.S34c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus35v element=Load.S35a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus36v element=Load.S36a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus37v element=Load.S37a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus38v element=Load.S38b terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus39v element=Load.S39b terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus40v element=Load.S40 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus41v element=Load.S41c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus42v element=Load.S42a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus43v element=Load.S43b terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus44v element=Load.S44 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus45v element=Load.S45a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus46v element=Load.S46a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus47v element=Load.S47 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus48v element=Load.S48 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus49av element=Load.S49a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus49bv element=Load.S49b terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus49cv element=Load.S49c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus50v element=Load.S50c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus51v element=Load.S51a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus52v element=Load.S52a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus53v element=Load.S53a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus54v element=Load.S54 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus55v element=Load.S55a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus56v element=Load.S56b terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus57v element=Load.S57 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus58v element=Load.S58b terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus59v element=Load.S59b terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus60v element=Load.S60a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus61v element=Load.S61 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus62v element=Load.S62c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus63v element=Load.S63a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus64v element=Load.S64b terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus65av element=Load.S65a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus65bv element=Load.S65b terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus65cv element=Load.S65c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus66v element=Load.S66c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus67v element=Load.S67 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus68v element=Load.S68a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus69v element=Load.S69a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus70v element=Load.S70a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus71v element=Load.S71a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus72v element=Load.S72 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus73v element=Load.S73c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus74v element=Load.S74c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus75v element=Load.S75c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus76av element=Load.S76a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus76bv element=Load.S76b terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus76cv element=Load.S76c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus77v element=Load.S77b terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus78v element=Load.S78 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus79v element=Load.S79a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus80v element=Load.S80b terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus81v element=Load.S81 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus82v element=Load.S82a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus83v element=Load.S83c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus84v element=Load.S84c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus85v element=Load.S85c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus86v element=Load.S86b terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus87v element=Load.S87b terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus88v element=Load.S88a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus89v element=Load.S89 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus90v element=Load.S90b terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus91v element=Load.S91 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus92v element=Load.S92c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus93v element=Load.S93 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus94v element=Load.S94a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus95v element=Load.S95b terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus96v element=Load.S96b terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus97v element=Load.S97 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus98v element=Load.S98a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus99v element=Load.S99b terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus100v element=Load.S100c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus101v element=Load.S101 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus102v element=Load.S102c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus103v element=Load.S103c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus104v element=Load.S104c terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus105v element=Load.S105 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus106v element=Load.S106b terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus107v element=Load.S107b terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus108v element=Load.S108 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus109v element=Load.S109a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus110v element=Load.S110a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus111v element=Load.S111a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus112v element=Load.S112a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus113v element=Load.S113a terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus114v element=Load.S114a terminal=1 mode=0 VIpolar=Yes
+
+
+ 
+New Monitor.bus250v element=Load.S250 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus135v element=Load.S135 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus151v element=Load.S151 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus152v element=Load.S152 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus160v element=Load.S160 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus197v element=Load.S197 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus300v element=Load.S300 terminal=1 mode=0 VIpolar=Yes
+New Monitor.bus450v element=Load.S450 terminal=1 mode=0 VIpolar=Yes
+
+
+
+
+
+
+
+
+
+
+
+
+! PV terminal order: V1=A, V2=B, V3=C. Comments list only the needed columns.
+New Monitor.pv1v  Element=PVSystem.PV1  Terminal=1 Mode=0 VIPolar=Yes ! 1.b=V2 1.c=V3
+New Monitor.pv7v  Element=PVSystem.PV7  Terminal=1 Mode=0 VIPolar=Yes ! 7.b=V2 7.c=V3
+New Monitor.pv28v Element=PVSystem.PV28 Terminal=1 Mode=0 VIPolar=Yes ! 28.b=V2 28.c=V3
+New Monitor.pv29v Element=PVSystem.PV29 Terminal=1 Mode=0 VIPolar=Yes ! 29.b=V2 29.c=V3
+New Monitor.pv50v Element=PVSystem.PV50 Terminal=1 Mode=0 VIPolar=Yes ! 50.a=V1 50.b=V2
+New Monitor.pv51v Element=PVSystem.PV51 Terminal=1 Mode=0 VIPolar=Yes ! 51.b=V2 51.c=V3
+New Monitor.pv53v Element=PVSystem.PV53 Terminal=1 Mode=0 VIPolar=Yes ! 53.b=V2 53.c=V3
+New Monitor.pv56v Element=PVSystem.PV56 Terminal=1 Mode=0 VIPolar=Yes ! 56.a=V1 56.c=V3
+New Monitor.pv60v Element=PVSystem.PV60 Terminal=1 Mode=0 VIPolar=Yes ! 60.b=V2 60.c=V3
+New Monitor.pv63v Element=PVSystem.PV63 Terminal=1 Mode=0 VIPolar=Yes ! 63.b=V2 63.c=V3
+New Monitor.pv77v Element=PVSystem.PV77 Terminal=1 Mode=0 VIPolar=Yes ! 77.a=V1 77.c=V3
+New Monitor.pv79v Element=PVSystem.PV79 Terminal=1 Mode=0 VIPolar=Yes ! 79.b=V2 79.c=V3
+New Monitor.pv80v Element=PVSystem.PV80 Terminal=1 Mode=0 VIPolar=Yes ! 80.a=V1 80.c=V3
+New Monitor.pv82v Element=PVSystem.PV82 Terminal=1 Mode=0 VIPolar=Yes ! 82.b=V2 82.c=V3
+New Monitor.pv83v Element=PVSystem.PV83 Terminal=1 Mode=0 VIPolar=Yes ! 83.a=V1 83.b=V2
+New Monitor.pv87v Element=PVSystem.PV87 Terminal=1 Mode=0 VIPolar=Yes ! 87.a=V1 87.c=V3
+New Monitor.pv95v Element=PVSystem.PV95 Terminal=1 Mode=0 VIPolar=Yes ! 95.a=V1 95.c=V3
+New Monitor.pv98v Element=PVSystem.PV98 Terminal=1 Mode=0 VIPolar=Yes ! 98.b=V2 98.c=V3
+
+! Line terminal 2 is connected directly to the target bus. Channel order follows Bus2.
+New Monitor.bus26linev  Element=Line.L25  Terminal=2 Mode=0 VIPolar=Yes ! 26.a=V1
+New Monitor.bus27linev  Element=Line.L27  Terminal=2 Mode=0 VIPolar=Yes ! 27.c=V2
+New Monitor.bus30linev  Element=Line.L31  Terminal=2 Mode=0 VIPolar=Yes ! 30.a=V1 30.b=V2
+New Monitor.bus35linev  Element=Line.L114 Terminal=2 Mode=0 VIPolar=Yes ! 35.b=V2 35.c=V3
+New Monitor.bus36linev  Element=Line.L35  Terminal=2 Mode=0 VIPolar=Yes ! 36.b=V2
+New Monitor.bus42linev  Element=Line.L41  Terminal=2 Mode=0 VIPolar=Yes ! 42.b=V2 42.c=V3
+New Monitor.bus52linev  Element=Line.L116 Terminal=2 Mode=0 VIPolar=Yes ! 52.b=V2 52.c=V3
+New Monitor.bus55linev  Element=Line.L54  Terminal=2 Mode=0 VIPolar=Yes ! 55.b=V2 55.c=V3
+New Monitor.bus62linev  Element=Line.L61  Terminal=2 Mode=0 VIPolar=Yes ! 62.a=V1 62.b=V2
+New Monitor.bus64linev  Element=Line.L63  Terminal=2 Mode=0 VIPolar=Yes ! 64.a=V1 64.c=V3
+New Monitor.bus66linev  Element=Line.L65  Terminal=2 Mode=0 VIPolar=Yes ! 66.a=V1 66.b=V2
+New Monitor.bus86linev  Element=Line.L77  Terminal=2 Mode=0 VIPolar=Yes ! 86.a=V1 86.c=V3
+New Monitor.bus99linev  Element=Line.L97  Terminal=2 Mode=0 VIPolar=Yes ! 99.a=V1 99.c=V3
+New Monitor.bus100linev Element=Line.L98  Terminal=2 Mode=0 VIPolar=Yes ! 100.a=V1 100.b=V2
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Set VoltageBases = "115,4.16"
+CalcVoltageBases
+Buscoords BusCoords.dat
+
+
+set maxiterations=1000 
+set maxcontroliter=1000 
+set Tolerance=0.00000001
+
+batchedit load..* vminpu=0.60
+batchedit load..* vmaxpu=1.40
+
+Set controlmode=time 
+Set mode=dutycycle number=10080 hour=0 stepsize=1m sec=0
+
+solve
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Export monitors line13_18p
+Export monitors line13_152p
+Export monitors line35_40p
+Export monitors line160_67p
+Export monitors line67_72p
+Export monitors line197_101p
+Export monitors linePCCp
+
+
+
+Export monitors pv1p
+Export monitors pv2p
+Export monitors pv4p
+Export monitors pv5p
+Export monitors pv6p
+Export monitors pv7p
+Export monitors pv8p
+Export monitors pv9p
+Export monitors pv11p
+Export monitors pv13p
+Export monitors pv15p
+Export monitors pv17p
+
+
+Export monitors pv18p
+Export monitors pv20p
+Export monitors pv21p
+Export monitors pv22p
+Export monitors pv23p
+Export monitors pv26p
+Export monitors pv27p
+Export monitors pv28p
+Export monitors pv29p
+Export monitors pv32p
+Export monitors pv250p
+Export monitors pv135p
+Export monitors pv39p
+
+
+Export monitors pv41p
+Export monitors pv43p
+Export monitors pv44p
+Export monitors pv45p
+Export monitors pv46p
+Export monitors pv47p
+Export monitors pv48p
+Export monitors pv50p
+Export monitors pv51p
+
+
+Export monitors pv53p
+Export monitors pv54p
+Export monitors pv56p
+Export monitors pv57p
+Export monitors pv59p
+Export monitors pv152p
+Export monitors pv60p
+Export monitors pv61p
+Export monitors pv63p
+Export monitors pv65p
+Export monitors pv160p
+
+
+Export monitors pv67p
+Export monitors pv69p
+Export monitors pv71p
+Export monitors pv97p
+Export monitors pv98p
+Export monitors pv450p
+Export monitors pv197p
+
+
+Export monitors pv102p
+Export monitors pv103p
+Export monitors pv104p
+Export monitors pv106p
+Export monitors pv107p
+Export monitors pv109p
+Export monitors pv110p
+Export monitors pv111p
+Export monitors pv112p
+Export monitors pv113p
+Export monitors pv114p
+
+
+Export monitors pv73p
+Export monitors pv74p
+Export monitors pv75p
+Export monitors pv76p
+Export monitors pv77p
+Export monitors pv79p
+Export monitors pv80p
+Export monitors pv82p
+Export monitors pv83p
+Export monitors pv85p
+Export monitors pv87p
+Export monitors pv89p
+Export monitors pv90p
+Export monitors pv92p
+Export monitors pv93p
+Export monitors pv95p
+Export monitors pv96p
+
+
+
+
+
+
+
+Export monitors load1p
+Export monitors load2p
+Export monitors load3p
+Export monitors load4p
+Export monitors load5p
+Export monitors load6p
+Export monitors load7p
+Export monitors load8p
+Export monitors load9p
+Export monitors load10p
+Export monitors load11p
+Export monitors load12p
+Export monitors load13p
+Export monitors load14p
+Export monitors load15p
+Export monitors load16p
+Export monitors load17p
+
+
+Export monitors load18p
+Export monitors load19p
+Export monitors load20p
+Export monitors load21p
+Export monitors load22p
+Export monitors load23p
+Export monitors load24p
+Export monitors load25p
+Export monitors load26p
+Export monitors load27p
+Export monitors load28p
+Export monitors load29p
+Export monitors load30p
+Export monitors load31p
+Export monitors load32p
+Export monitors load33p
+
+
+Export monitors load34p
+Export monitors load35p
+Export monitors load36p
+Export monitors load37p
+Export monitors load38p
+Export monitors load39p
+
+
+Export monitors load40p
+Export monitors load41p
+Export monitors load42p
+Export monitors load43p
+Export monitors load44p
+Export monitors load45p
+Export monitors load46p
+Export monitors load47p
+Export monitors load48p
+Export monitors load49ap
+Export monitors load49bp
+Export monitors load49cp
+Export monitors load50p
+Export monitors load51p
+
+
+Export monitors load52p
+Export monitors load53p
+Export monitors load54p
+Export monitors load55p
+Export monitors load56p
+Export monitors load57p
+Export monitors load58p
+Export monitors load59p
+Export monitors load60p
+Export monitors load61p
+Export monitors load62p
+Export monitors load63p
+Export monitors load64p
+Export monitors load65ap
+Export monitors load65bp
+Export monitors load65cp
+Export monitors load66p
+
+
+Export monitors load67p
+Export monitors load68p
+Export monitors load69p
+Export monitors load70p
+Export monitors load71p
+
+
+Export monitors load72p
+Export monitors load73p
+Export monitors load74p
+Export monitors load75p
+Export monitors load76ap
+Export monitors load76bp
+Export monitors load76cp
+Export monitors load77p
+Export monitors load78p
+Export monitors load79p
+Export monitors load80p
+Export monitors load81p
+Export monitors load82p
+Export monitors load83p
+Export monitors load84p
+Export monitors load85p
+Export monitors load86p
+Export monitors load87p
+Export monitors load88p
+Export monitors load89p
+Export monitors load90p
+Export monitors load91p
+Export monitors load92p
+Export monitors load93p
+Export monitors load94p
+Export monitors load95p
+Export monitors load96p
+
+
+Export monitors load97p
+Export monitors load98p
+Export monitors load99p
+Export monitors load100p
+
+
+Export monitors load101p
+Export monitors load102p
+Export monitors load103p
+Export monitors load104p
+Export monitors load105p
+Export monitors load106p
+Export monitors load107p
+Export monitors load108p
+Export monitors load109p
+Export monitors load110p
+Export monitors load111p
+Export monitors load112p
+Export monitors load113p
+Export monitors load114p
+
+
+Export monitors load250p
+Export monitors load135p
+
+
+Export monitors load151p
+
+
+Export monitors load152p
+Export monitors load160p
+
+
+Export monitors load197p
+
+Export monitors load300p
+
+Export monitors load450p
+
+
+
+Export monitors bus1v
+Export monitors bus2v
+Export monitors bus3v
+Export monitors bus4v
+Export monitors bus5v
+Export monitors bus6v
+Export monitors bus7v
+Export monitors bus8v
+Export monitors bus9v
+Export monitors bus10v
+Export monitors bus11v
+Export monitors bus12v
+Export monitors bus13v
+Export monitors bus14v
+Export monitors bus15v
+Export monitors bus16v
+Export monitors bus17v
+
+
+Export monitors bus18v
+Export monitors bus19v
+Export monitors bus20v
+Export monitors bus21v
+Export monitors bus22v
+Export monitors bus23v
+Export monitors bus24v
+Export monitors bus25v
+Export monitors bus26v
+Export monitors bus27v
+Export monitors bus28v
+Export monitors bus29v
+Export monitors bus30v
+Export monitors bus31v
+Export monitors bus32v
+Export monitors bus33v
+
+
+Export monitors bus34v
+
+
+Export monitors bus35v
+Export monitors bus36v
+Export monitors bus37v
+Export monitors bus38v
+Export monitors bus39v
+
+
+Export monitors bus40v
+Export monitors bus41v
+Export monitors bus42v
+Export monitors bus43v
+Export monitors bus44v
+Export monitors bus45v
+Export monitors bus46v
+Export monitors bus47v
+Export monitors bus48v
+Export monitors bus49av
+Export monitors bus49bv
+Export monitors bus49cv
+Export monitors bus50v
+Export monitors bus51v
+
+
+Export monitors bus52v
+Export monitors bus53v
+Export monitors bus54v
+Export monitors bus55v
+Export monitors bus56v
+Export monitors bus57v
+Export monitors bus58v
+Export monitors bus59v
+Export monitors bus60v
+Export monitors bus61v
+Export monitors bus62v
+Export monitors bus63v
+Export monitors bus64v
+Export monitors bus65av
+Export monitors bus65bv
+Export monitors bus65cv
+Export monitors bus66v
+
+
+Export monitors bus67v
+Export monitors bus68v
+Export monitors bus69v
+Export monitors bus70v
+Export monitors bus71v
+
+
+Export monitors bus72v
+Export monitors bus73v
+Export monitors bus74v
+Export monitors bus75v
+Export monitors bus76av
+Export monitors bus76bv
+Export monitors bus76cv
+Export monitors bus77v
+Export monitors bus78v
+Export monitors bus79v
+Export monitors bus80v
+Export monitors bus81v
+Export monitors bus82v
+Export monitors bus83v
+Export monitors bus84v
+Export monitors bus85v
+Export monitors bus86v
+Export monitors bus87v
+Export monitors bus88v
+Export monitors bus89v
+Export monitors bus90v
+Export monitors bus91v
+Export monitors bus92v
+Export monitors bus93v
+Export monitors bus94v
+Export monitors bus95v
+Export monitors bus96v
+
+
+Export monitors bus97v
+Export monitors bus98v
+Export monitors bus99v
+Export monitors bus100v
+
+
+Export monitors bus101v
+Export monitors bus102v
+Export monitors bus103v
+Export monitors bus104v
+Export monitors bus105v
+Export monitors bus106v
+Export monitors bus107v
+Export monitors bus108v
+Export monitors bus109v
+Export monitors bus110v
+Export monitors bus111v
+Export monitors bus112v
+Export monitors bus113v
+Export monitors bus114v
+
+
+Export monitors bus250v
+Export monitors bus135v
+
+
+Export monitors bus151v
+
+
+Export monitors bus152v
+Export monitors bus160v
+
+
+Export monitors bus197v
+
+
+Export monitors bus300v
+
+
+Export monitors bus450v
+
+
+ 
+Export Monitors pv1v
+Export Monitors pv7v
+Export Monitors pv28v
+Export Monitors pv29v
+Export Monitors pv50v
+Export Monitors pv51v
+Export Monitors pv53v
+Export Monitors pv56v
+Export Monitors pv60v
+Export Monitors pv63v
+Export Monitors pv77v
+Export Monitors pv79v
+Export Monitors pv80v
+Export Monitors pv82v
+Export Monitors pv83v
+Export Monitors pv87v
+Export Monitors pv95v
+Export Monitors pv98v
+Export Monitors bus26linev
+Export Monitors bus27linev
+Export Monitors bus30linev
+Export Monitors bus35linev
+Export Monitors bus36linev
+Export Monitors bus42linev
+Export Monitors bus52linev
+Export Monitors bus55linev
+Export Monitors bus62linev
+Export Monitors bus64linev
+Export Monitors bus66linev
+Export Monitors bus86linev
+Export Monitors bus99linev
+Export Monitors bus100linev
+
+
+
